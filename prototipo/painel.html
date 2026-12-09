@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel — Primeiro Passo</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="prototipo.js" defer></script>
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="cabecalho__interno">
+      <a class="marca" href="painel.html">
+        <span class="marca__simbolo" aria-hidden="true">✦</span>
+        Primeiro Passo
+      </a>
+
+      <div class="usuario">
+        <span>Ana · Responsável</span>
+        <button class="botao botao--secundario" type="button">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="conteudo">
+    <div class="flash flash--sucesso variante-sucesso" role="status">
+      Atividade criada.
+    </div>
+
+    <h1 class="painel__saudacao">Olá, Ana.</h1>
+    <p class="painel__sub">Acompanhe a rotina e abra o modo criança quando for começar.</p>
+
+    <div class="painel-com-lista">
+      <div class="progresso">
+        <p class="progresso__texto">2 de 4 concluídas</p>
+        <div
+          class="barra"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="4"
+          aria-valuenow="2"
+        >
+          <div class="barra__preenchimento" style="width: 50%"></div>
+        </div>
+      </div>
+
+      <div class="painel__acoes">
+        <a class="botao botao--primario" href="modo_crianca.html">Modo criança</a>
+        <a class="botao botao--secundario" href="atividade_form.html">Nova atividade</a>
+      </div>
+
+      <section aria-labelledby="titulo-atividades">
+        <h2 class="secao__titulo" id="titulo-atividades">Suas atividades</h2>
+
+        <ul class="lista">
+          <li>
+            <article class="cartao cartao--confirmavel">
+              <div class="cartao__topo">
+                <span class="cartao__icone" aria-hidden="true">🦷</span>
+                <div class="cartao__corpo">
+                  <h3 class="cartao__titulo">Escovar os dentes</h3>
+                  <p class="cartao__meta">
+                    <span>3 micro-passos</span>
+                    <span class="etiqueta">Pendente</span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="cartao__acoes">
+                <button class="botao botao--secundario" type="button">Concluir</button>
+                <a class="botao botao--secundario" href="atividade_form.html?estado=editar">Editar</a>
+                <button class="botao botao--perigo" type="button">Excluir</button>
+              </div>
+
+              <div class="confirmacao">
+                <p class="confirmacao__titulo">Excluir "Escovar os dentes"?</p>
+                <p class="confirmacao__texto">
+                  Os micro-passos também serão removidos. Esta ação não pode ser desfeita.
+                </p>
+                <div class="confirmacao__acoes">
+                  <button class="botao botao--secundario" type="button">Cancelar</button>
+                  <button class="botao botao--perigo-forte" type="button">Excluir definitivamente</button>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="cartao cartao--concluida">
+              <div class="cartao__topo">
+                <span class="cartao__icone" aria-hidden="true">📚</span>
+                <div class="cartao__corpo">
+                  <h3 class="cartao__titulo">Ler um livro</h3>
+                  <p class="cartao__meta">
+                    <span>2 micro-passos</span>
+                    <span class="etiqueta etiqueta--concluida">Concluída</span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="cartao__acoes">
+                <button class="botao botao--secundario" type="button">Reabrir</button>
+                <a class="botao botao--secundario" href="atividade_form.html?estado=editar">Editar</a>
+                <button class="botao botao--perigo" type="button">Excluir</button>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="cartao">
+              <div class="cartao__topo">
+                <span class="cartao__icone" aria-hidden="true">🚿</span>
+                <div class="cartao__corpo">
+                  <h3 class="cartao__titulo">Tomar banho</h3>
+                  <p class="cartao__meta">
+                    <span>2 micro-passos</span>
+                    <span class="etiqueta">Pendente</span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="cartao__acoes">
+                <button class="botao botao--secundario" type="button">Concluir</button>
+                <a class="botao botao--secundario" href="atividade_form.html?estado=editar">Editar</a>
+                <button class="botao botao--perigo" type="button">Excluir</button>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="cartao cartao--concluida">
+              <div class="cartao__topo">
+                <span class="cartao__icone" aria-hidden="true">🛏️</span>
+                <div class="cartao__corpo">
+                  <h3 class="cartao__titulo">Preparar para dormir</h3>
+                  <p class="cartao__meta">
+                    <span>4 micro-passos</span>
+                    <span class="etiqueta etiqueta--concluida">Concluída</span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="cartao__acoes">
+                <button class="botao botao--secundario" type="button">Reabrir</button>
+                <a class="botao botao--secundario" href="atividade_form.html?estado=editar">Editar</a>
+                <button class="botao botao--perigo" type="button">Excluir</button>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="estado-vazio variante-vazio">
+      <h2 class="estado-vazio__titulo">Nenhuma atividade cadastrada.</h2>
+      <p class="estado-vazio__texto">Crie a primeira atividade para começar a organizar a rotina em pequenos passos.</p>
+      <a class="botao botao--primario" href="atividade_form.html">Criar primeira atividade</a>
+    </div>
+  </main>
+</body>
+</html>

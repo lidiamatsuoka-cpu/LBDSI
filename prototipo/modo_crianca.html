@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modo criança — Primeiro Passo</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="prototipo.js" defer></script>
+</head>
+<body class="pagina-modo">
+  <div class="modo">
+    <header class="modo__cabecalho">
+      <div class="cabecalho__interno">
+        <a class="marca" href="modo_crianca.html">
+          <span class="marca__simbolo" aria-hidden="true">✦</span>
+          Primeiro Passo
+        </a>
+        <span class="usuario">Modo criança</span>
+      </div>
+    </header>
+
+    <main class="modo__conteudo">
+      <div class="modo__progresso">
+        <p class="progresso__texto">2 de 4 concluídas</p>
+        <div
+          class="barra"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="4"
+          aria-valuenow="2"
+        >
+          <div class="barra__preenchimento" style="width: 50%"></div>
+        </div>
+      </div>
+
+      <section class="modo__cartao variante-atividade" aria-labelledby="titulo-atividade">
+        <span class="modo__icone" aria-hidden="true">🦷</span>
+        <h1 class="modo__titulo" id="titulo-atividade">Escovar os dentes</h1>
+        <p class="modo__passo-info">Passo 1 de 3</p>
+        <p class="modo__passo-texto">Abrir a pasta e pegar a escova</p>
+
+        <p class="timer" role="timer" aria-label="Tempo restante">00:30</p>
+
+        <button class="botao botao--primario estado-aguardando" type="button">
+          Começar
+        </button>
+        <button class="botao botao--primario estado-andamento" type="button" disabled>
+          Em andamento
+        </button>
+      </section>
+
+      <section class="modo__cartao variante-vazio" aria-labelledby="titulo-vazio">
+        <h1 class="modo__titulo" id="titulo-vazio">Nenhuma atividade cadastrada.</h1>
+        <p class="modo__texto">
+          Peça a um adulto para preparar a rotina antes de começar.
+        </p>
+      </section>
+
+      <section class="modo__cartao variante-tudo" aria-labelledby="titulo-tudo">
+        <h1 class="modo__titulo" id="titulo-tudo">Tudo concluído.</h1>
+        <p class="modo__texto">
+          Todas as atividades de hoje já foram concluídas.
+        </p>
+      </section>
+    </main>
+
+    <footer class="modo__rodape">
+      <a class="botao botao--discreto" href="painel.html">Sair do modo criança</a>
+    </footer>
+  </div>
+</body>
+</html>

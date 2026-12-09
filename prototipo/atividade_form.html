@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atividade — Primeiro Passo</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="prototipo.js" defer></script>
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="cabecalho__interno">
+      <a class="marca" href="painel.html">
+        <span class="marca__simbolo" aria-hidden="true">✦</span>
+        Primeiro Passo
+      </a>
+
+      <div class="usuario">
+        <span>Ana · Responsável</span>
+        <button class="botao botao--secundario" type="button">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="conteudo conteudo--form">
+    <h1 class="titulo-pagina">
+      <span class="so-criar">Nova atividade</span>
+      <span class="so-editar">Editar atividade</span>
+    </h1>
+    <p class="subtitulo-pagina">
+      <span class="so-criar">Divida a tarefa em passos curtos e claros.</span>
+      <span class="so-editar">Atualize os dados e a ordem dos micro-passos.</span>
+    </p>
+
+    <div class="flash flash--erro so-erro" role="alert">
+      Corrija os campos destacados.
+    </div>
+
+    <form class="formulario" action="#" method="post" novalidate>
+      <input type="hidden" name="csrf_token" value="exemplo-de-token">
+
+      <p class="nota-campos">Campos com <span class="campo__obrigatorio">*</span> são obrigatórios.</p>
+
+      <div class="formulario__linha formulario__linha--basico">
+        <div class="campo">
+          <label for="titulo">Título <span class="campo__obrigatorio">*</span></label>
+          <input id="titulo" name="titulo" type="text" maxlength="150">
+        </div>
+
+        <div class="campo campo--validacao">
+          <label for="icone">Ícone <span class="campo__obrigatorio">*</span></label>
+          <select id="icone" name="icone">
+            <option value="" selected disabled>Selecione um ícone</option>
+            <option value="📚">📚 Estudo</option>
+            <option value="🦷">🦷 Escovar os dentes</option>
+            <option value="🚿">🚿 Banho</option>
+            <option value="🍽️">🍽️ Refeição</option>
+            <option value="🎒">🎒 Mochila</option>
+            <option value="🧩">🧩 Tarefa</option>
+            <option value="🛏️">🛏️ Dormir</option>
+          </select>
+          <p class="campo__erro so-erro" id="erro-icone">Escolha um ícone da lista.</p>
+        </div>
+
+        <div class="campo">
+          <label for="ordem">Ordem</label>
+          <input id="ordem" name="ordem" type="number" step="1" value="0">
+          <p class="campo__ajuda">Menor número aparece antes.</p>
+        </div>
+      </div>
+
+      <fieldset class="passos">
+        <legend>Micro-passos</legend>
+        <p class="passos__ajuda">Cada linha vira um passo do timer, na ordem em que aparece.</p>
+
+        <div class="passo">
+          <div class="passo__cabecalho">
+            <span>Passo 1</span>
+            <button class="botao botao--discreto" id="remover-1" type="button" disabled>Remover</button>
+          </div>
+
+          <div class="passo__grade">
+            <div class="campo">
+              <label for="passo-1-texto">Texto do passo <span class="campo__obrigatorio">*</span></label>
+              <input id="passo-1-texto" name="passos[0][texto]" type="text" maxlength="255">
+            </div>
+
+            <div class="campo campo--validacao">
+              <label for="passo-1-duracao">Duração <span class="campo__obrigatorio">*</span></label>
+              <div class="passo__duracao">
+                <input
+                  id="passo-1-duracao"
+                  name="passos[0][duracao_segundos]"
+                  type="number"
+                  min="1"
+                  max="3600"
+                  step="1"
+                  value="30"
+                >
+                <span class="passo__unidade">segundos</span>
+              </div>
+              <p class="campo__erro so-erro" id="erro-duracao">A duração deve ser entre 1 e 3600 segundos.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="passo so-editar">
+          <div class="passo__cabecalho">
+            <span>Passo 2</span>
+            <button class="botao botao--discreto" type="button">Remover</button>
+          </div>
+
+          <div class="passo__grade">
+            <div class="campo">
+              <label for="passo-2-texto">Texto do passo <span class="campo__obrigatorio">*</span></label>
+              <input id="passo-2-texto" name="passos[1][texto]" type="text" maxlength="255">
+            </div>
+
+            <div class="campo">
+              <label for="passo-2-duracao">Duração <span class="campo__obrigatorio">*</span></label>
+              <div class="passo__duracao">
+                <input
+                  id="passo-2-duracao"
+                  name="passos[1][duracao_segundos]"
+                  type="number"
+                  min="1"
+                  max="3600"
+                  step="1"
+                  value="30"
+                >
+                <span class="passo__unidade">segundos</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="passo so-editar">
+          <div class="passo__cabecalho">
+            <span>Passo 3</span>
+            <button class="botao botao--discreto" id="remover-3" type="button">Remover</button>
+          </div>
+
+          <div class="passo__grade">
+            <div class="campo">
+              <label for="passo-3-texto">Texto do passo <span class="campo__obrigatorio">*</span></label>
+              <input id="passo-3-texto" name="passos[2][texto]" type="text" maxlength="255">
+            </div>
+
+            <div class="campo">
+              <label for="passo-3-duracao">Duração <span class="campo__obrigatorio">*</span></label>
+              <div class="passo__duracao">
+                <input
+                  id="passo-3-duracao"
+                  name="passos[2][duracao_segundos]"
+                  type="number"
+                  min="1"
+                  max="3600"
+                  step="1"
+                  value="30"
+                >
+                <span class="passo__unidade">segundos</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="botao botao--secundario botao--bloco" type="button">
+          + Adicionar micro-passo
+        </button>
+      </fieldset>
+
+      <div class="formulario__acoes">
+        <a class="botao botao--discreto" href="painel.html">Cancelar</a>
+        <button class="botao botao--primario" type="submit">Salvar atividade</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

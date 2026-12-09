@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Protótipo visual — Primeiro Passo</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body class="pagina-galeria">
+  <header class="galeria__topo">
+    <div class="galeria__topo__interno">
+      <p class="galeria__rotulo">Parte 2 · Protótipo visual</p>
+      <h1>Telas do Primeiro Passo</h1>
+      <p>
+        Representação estática das telas descritas em <code>NAVEGACAO.md</code>,
+        com a linguagem visual de <code>DESIGN.md</code>. Nenhum formulário envia
+        dados e nenhum botão executa ação real.
+      </p>
+
+      <nav class="galeria__nav" aria-label="Ir para uma tela">
+        <a href="#entrada">Entrada</a>
+        <a href="#login">Login</a>
+        <a href="#painel">Painel</a>
+        <a href="#formulario">Formulário</a>
+        <a href="#modo-crianca">Modo criança</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="galeria">
+    <section class="galeria__secao" id="entrada">
+      <h2>0. Entrada — <code>index.php</code></h2>
+      <p>
+        Não tem tela própria: apenas decide o destino, sem pedir dados e sem
+        exibir conteúdo.
+      </p>
+
+      <div class="fluxo">
+        <p class="fluxo__item">
+          <strong>Sem sessão</strong>
+          <span>Redireciona para <code>login.php</code></span>
+        </p>
+        <p class="fluxo__item">
+          <strong>Com sessão</strong>
+          <span>Redireciona para <code>painel.php</code></span>
+        </p>
+      </div>
+    </section>
+
+    <section class="galeria__secao" id="login">
+      <h2>1. Entrar — <code>login.php</code></h2>
+      <p>
+        Cartão curto e centralizado, com marca, frase de apoio, dois campos e um
+        único botão. Em caso de erro, a mensagem aparece acima do formulário e o
+        e-mail é preservado.
+      </p>
+
+      <div class="galeria__quadro">
+        <div class="galeria__exemplo">
+          <h3>Celular · estado inicial</h3>
+          <div class="moldura moldura--celular">
+            <div class="moldura__barra">
+              <span class="bolinhas" aria-hidden="true">
+                <span class="bolinha"></span><span class="bolinha"></span><span class="bolinha"></span>
+              </span>
+              <span class="moldura__url">login.php</span>
+            </div>
+            <iframe src="login.html" title="Tela de login no celular"></iframe>
+          </div>
+        </div>
+
+        <div class="galeria__exemplo">
+          <h3>Computador · estado inicial</h3>
+          <div class="moldura moldura--desktop">
+            <div class="moldura__barra">
+              <span class="bolinhas" aria-hidden="true">
+                <span class="bolinha"></span><span class="bolinha"></span><span class="bolinha"></span>
+              </span>
+              <span class="moldura__url">login.php</span>
+            </div>
+            <iframe src="login.html" title="Tela de login no computador"></iframe>
+          </div>
+        </div>
+
+        <div class="galeria__exemplo">
+          <h3>Celular · erro de credenciais</h3>
+          <div class="moldura moldura--celular">
+            <div class="moldura__barra">
+              <span class="bolinhas" aria-hidden="true">
+                <span class="bolinha"></span><span class="bolinha"></span><span class="bolinha"></span>
+              </span>
+              <span class="moldura__url">login.php?erro=credenciais</span>
+            </div>
+            <iframe src="login.html?estado=erro" title="Tela de login com erro"></iframe>
+          </div>
+          <p class="galeria__nota">Erro genérico: "E-mail ou senha inválidos."</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="galeria__secao" id="painel">
+      <h2>2. Painel — <code>painel.php</code></h2>
+      <p>
+        Visão do adulto com saudação, progresso, ações principais e cartões de
+        atividade. Cada cartão traz status em texto e ações de concluir, editar e
+        excluir.
+      </p>
+
+      <div class="galeria__quadro">
+        <div class="galeria__exemplo">
+          <h3>Celular · com atividades</h3>
+          <div class="moldura moldura--celular">
+            <div class="moldura__barra">
+              <span class="bolinhas" aria-hidden="true">
+                <span class="bolinha"></span><span class="bolinha"></span><span class="bolinha"></span>
+              </span>
+              <span class="moldura__url">painel.php</span>
+            </div>
+            <iframe src="painel.html" title="Painel no celular" style="height: 1240px"></iframe>
+          </div>
+        </div>
+
+        <div class="galeria__exemplo">
+          <h3>Computador · com atividades</h3>
+          <div class="moldura moldura--desktop">
+            <div class="moldura__barra">
+              <span class="bolinhas" aria-hidden="true">
+                <span class="bolinha"></span><span class="bolinha"></span><span class="bolinha"></span>
+              </span>
+              <span class="moldura__url">painel.php</span>
+            </div>
+            <iframe src="painel.html" title="Painel no computador" style="height: 840px"></iframe>
+          </div>
+        </div>
+
+        <div class="galeria__exemplo">
+          <h3>Celular · lista vazia</h3>
+          <div class="moldura moldura--celular">
+            <div class="moldura__barra">
+              <span class="bolinhas" aria-hidden="true">
+                <span class="bolinha"></span><span class="bolinha"></span><span class="bolinha"></span>
+              </span>
+              <span class="moldura__url">painel.php</span>
+            </div>
+            <iframe src="painel.html?estado=vazio" title="Painel vazio" style="height: 760px"></iframe>
+          </div>
+        </div>
+
+        <div class="galeria__exemplo">
+          <h3>Celular · confirmação de exclusão</h3>
+          <div class="moldura moldura--celular">
+            <div class="moldura__barra">
+              <span class="bolinhas" aria-hidden="true">
+                <span class="bolinha"></span><span class="bolinha"></span><span class="bolinha"></span>
+              </span>
+              <span class="moldura__url">painel.php?excluir=12</span>
+            </div>
+            <iframe src="painel.html?estado=excluir" title="Confirmação de exclusão" style="height: 1420px"></iframe>
+          </div>
+          <p class="galeria__nota">Confirmação inline, sem <code>confirm()</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="galeria__secao" id="formulario">
+      <h2>3. Atividade — <code>atividade_form.php</code></h2>
+      <p>
+        O mesmo formulário cria e edita. No celular, cada micro-passo é um
+        subcartão; no computador, os campos ficam em linha. Erros aparecem no topo
+        e junto ao campo, sem apagar o que foi digitado.
+      </p>
+
+      <div class="galeria__quadro">
+        <div class="galeria__exemplo">
+          <h3>Celular · nova atividade</h3>
+          <div class="moldura moldura--celular">
+            <div class="moldura__barra">
+              <span class="bolinhas" aria-hidden="true">
+                <span class="bolinha"></span><span class="bolinha"></span><span class="bolinha"></span>
+              </span>
+              <span class="moldura__url">atividade_form.php</span>
+            </div>
+            <iframe src="atividade_form.html" title="Nova atividade no celular" style="height: 1260px"></iframe>
+          </div>
+        </div>
+
+        <div class="galeria__exemplo">
+          <h3>Computador · editar atividade</h3>
+          <div class="moldura moldura--desktop">
+            <div class="moldura__barra">
+              <span class="bolinhas" aria-hidden="true">
+                <span class="bolinha"></span><span class="bolinha"></span><span class="bolinha"></span>
+              </span>
+              <span class="moldura__url">atividade_form.php?id=12</span>
+            </div>
+            <iframe src="atividade_form.html?estado=editar" title="Editar atividade no computador" style="height: 1280px"></iframe>
+          </div>
+        </div>
+
+        <div class="galeria__exemplo">
+          <h3>Celular · editar atividade</h3>
+          <div class="moldura moldura--celular">
+            <div class="moldura__barra">
+              <span class="bolinhas" aria-hidden="true">
+                <span class="bolinha"></span><span class="bolinha"></span><span class="bolinha"></span>
+              </span>
+              <span class="moldura__url">atividade_form.php?id=12</span>
+            </div>
+            <iframe src="atividade_form.html?estado=editar" title="Editar atividade no celular" style="height: 1840px"></iframe>
+          </div>
+        </div>
+
+        <div class="galeria__exemplo">
+          <h3>Celular · erros de validação</h3>
+          <div class="moldura moldura--celular">
+            <div class="moldura__barra">
+              <span class="bolinhas" aria-hidden="true">
+                <span class="bolinha"></span><span class="bolinha"></span><span class="bolinha"></span>
+              </span>
+              <span class="moldura__url">atividade_form.php</span>
+            </div>
+            <iframe src="atividade_form.html?estado=erro" title="Formulário com erros" style="height: 1420px"></iframe>
+          </div>
+          <p class="galeria__nota">Resumo no topo e mensagem em cada campo inválido.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="galeria__secao" id="modo-crianca">
+      <h2>4. Modo criança — <code>modo_crianca.php</code></h2>
+      <p>
+        Apenas a próxima atividade, o passo atual, o progresso e o timer em texto.
+        Não há criar, editar, excluir nem logout; a única saída é a ação explícita
+        no rodapé.
+      </p>
+
+      <div class="galeria__quadro">
+        <div class="galeria__exemplo">
+          <h3>Celular · aguardando "Começar"</h3>
+          <div class="moldura moldura--celular">
+            <div class="moldura__barra">
+              <span class="bolinhas" aria-hidden="true">
+                <span class="bolinha"></span><span class="bolinha"></span><span class="bolinha"></span>
+              </span>
+              <span class="moldura__url">modo_crianca.php</span>
+            </div>
+            <iframe src="modo_crianca.html" title="Modo criança aguardando início"></iframe>
+          </div>
+        </div>
+
+        <div class="galeria__exemplo">
+          <h3>Computador · aguardando "Começar"</h3>
+          <div class="moldura moldura--desktop">
+            <div class="moldura__barra">
+              <span class="bolinhas" aria-hidden="true">
+                <span class="bolinha"></span><span class="bolinha"></span><span class="bolinha"></span>
+              </span>
+              <span class="moldura__url">modo_crianca.php</span>
+            </div>
+            <iframe src="modo_crianca.html" title="Modo criança no computador"></iframe>
+          </div>
+        </div>
+
+        <div class="galeria__exemplo">
+          <h3>Celular · timer em andamento</h3>
+          <div class="moldura moldura--celular">
+            <div class="moldura__barra">
+              <span class="bolinhas" aria-hidden="true">
+                <span class="bolinha"></span><span class="bolinha"></span><span class="bolinha"></span>
+              </span>
+              <span class="moldura__url">modo_crianca.php</span>
+            </div>
+            <iframe src="modo_crianca.html?estado=andamento" title="Modo criança com timer em andamento"></iframe>
+          </div>
+          <p class="galeria__nota">Botão desabilitado com o texto "Em andamento".</p>
+        </div>
+
+        <div class="galeria__exemplo">
+          <h3>Celular · tudo concluído</h3>
+          <div class="moldura moldura--celular">
+            <div class="moldura__barra">
+              <span class="bolinhas" aria-hidden="true">
+                <span class="bolinha"></span><span class="bolinha"></span><span class="bolinha"></span>
+              </span>
+              <span class="moldura__url">modo_crianca.php</span>
+            </div>
+            <iframe src="modo_crianca.html?estado=tudo" title="Modo criança com tudo concluído"></iframe>
+          </div>
+        </div>
+
+        <div class="galeria__exemplo">
+          <h3>Celular · nenhuma atividade</h3>
+          <div class="moldura moldura--celular">
+            <div class="moldura__barra">
+              <span class="bolinhas" aria-hidden="true">
+                <span class="bolinha"></span><span class="bolinha"></span><span class="bolinha"></span>
+              </span>
+              <span class="moldura__url">modo_crianca.php</span>
+            </div>
+            <iframe src="modo_crianca.html?estado=vazio" title="Modo criança sem atividades"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="galeria__rodape">
+    <p>
+      Protótipo estático para revisão de layout. As telas também podem ser abertas
+      individualmente: <a href="login.html">login</a>,
+      <a href="painel.html">painel</a>,
+      <a href="atividade_form.html">formulário</a> e
+      <a href="modo_crianca.html">modo criança</a>.
+    </p>
+  </footer>
+</body>
+</html>

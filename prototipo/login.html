@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar — Primeiro Passo</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="prototipo.js" defer></script>
+</head>
+<body class="pagina-login">
+  <main class="login">
+    <div class="login__cartao">
+      <p class="marca login__marca">
+        <span class="marca__simbolo" aria-hidden="true">✦</span>
+        Primeiro Passo
+      </p>
+
+      <h1 class="login__titulo">Entrar</h1>
+      <p class="login__frase">Organize a rotina em pequenos passos.</p>
+
+      <div class="flash flash--erro so-erro" role="alert">
+        E-mail ou senha inválidos.
+      </div>
+
+      <form action="#" method="post" novalidate>
+        <input type="hidden" name="csrf_token" value="exemplo-de-token">
+
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="username"
+            maxlength="190"
+          >
+        </div>
+
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <input
+            id="senha"
+            name="senha"
+            type="password"
+            autocomplete="current-password"
+          >
+        </div>
+
+        <button class="botao botao--primario botao--bloco" type="submit">
+          Entrar
+        </button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>
