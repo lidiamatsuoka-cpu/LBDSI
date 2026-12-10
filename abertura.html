@@ -1,0 +1,512 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Primeiro Passo — Organize a rotina em pequenos passos</title>
+  <meta name="description" content="Primeiro Passo ajuda crianças a iniciarem atividades do dia a dia com micro-passos claros e um timer visível.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/flyonui@2.4.1/flyonui.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Manrope', 'system-ui', 'sans-serif'] },
+          colors: {
+            areia: '#F6F4EF',
+            papel: '#FFFFFF',
+            tinta: '#1F2933',
+            suave: '#52606D',
+            borda: '#D9D4C8',
+            marca: '#1D4ED8',
+            marcaEscura: '#1E3A8A',
+            marcaClara: '#DBEAFE',
+            concluido: '#EFF6FF'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root { --cor-foco: #0B57D0; }
+    body { font-family: 'Manrope', system-ui, sans-serif; background: #F6F4EF; color: #1F2933; }
+    .skip-link {
+      position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden;
+    }
+    .skip-link:focus {
+      position: fixed; left: 16px; top: 16px; width: auto; height: auto; padding: 12px 16px;
+      background: #1D4ED8; color: #fff; border-radius: 10px; z-index: 1000; outline: 3px solid #0B57D0; outline-offset: 3px;
+    }
+    :focus-visible { outline: 3px solid var(--cor-foco); outline-offset: 3px; }
+    .card-suave { background: #fff; border: 1px solid #D9D4C8; border-radius: 16px; box-shadow: 0 1px 2px rgba(31,41,51,.06), 0 8px 24px rgba(31,41,51,.06); }
+    .btn-marca {
+      background: #1D4ED8; color: #fff; border: 1px solid #1D4ED8; border-radius: 10px;
+      min-height: 48px; padding: 12px 24px; font-weight: 700; transition: background-color 150ms ease;
+    }
+    .btn-marca:hover { background: #1E3A8A; }
+    .btn-marca:active { background: #18327a; }
+    .btn-secundario {
+      background: #fff; color: #1D4ED8; border: 1px solid #D9D4C8; border-radius: 10px;
+      min-height: 48px; padding: 12px 24px; font-weight: 600; transition: background-color 150ms ease, border-color 150ms ease;
+    }
+    .btn-secundario:hover { background: #F6F4EF; border-color: #bfc7d6; }
+    .input-base {
+      width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid #D9D4C8; border-radius: 8px;
+      background: #fff; color: #1F2933; font-size: 1rem;
+    }
+    .input-base::placeholder { color: #7b8794; }
+    .input-base:hover { border-color: #9aa5b1; }
+    .etiqueta { display: block; font-weight: 600; margin-bottom: 6px; color: #1F2933; }
+    .ajuda { font-size: 0.875rem; color: #52606D; margin-top: 6px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
+      background: #EFEBE2; color: #52606D; font-size: 0.875rem; font-weight: 600;
+    }
+    .passo-item {
+      display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid #EAE6DD;
+    }
+    .passo-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .passo-num {
+      width: 32px; height: 32px; border-radius: 999px; background: #DBEAFE; color: #1E3A8A;
+      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.875rem; flex: 0 0 32px;
+    }
+    .hero-ilustra {
+      background: linear-gradient(180deg, #EEF4FF 0%, #F8FAFC 100%);
+      border: 1px solid #D9D4C8; border-radius: 20px;
+    }
+    .timer-mock {
+      font-variant-numeric: tabular-nums; font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1;
+      font-weight: 800; color: #1E3A8A; letter-spacing: -0.02em;
+    }
+    .nav-link {
+      color: #52606D; font-weight: 600; padding: 10px 8px; border-radius: 8px; text-decoration: none;
+    }
+    .nav-link:hover { color: #1F2933; background: #F6F4EF; }
+    .marca-simbolo {
+      width: 40px; height: 40px; border-radius: 12px; background: #1D4ED8; color: #fff;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Cabeçalho -->
+  <header class="bg-white/90 backdrop-blur border-b border-borda sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between min-h-[72px] gap-4 py-2">
+        <a href="abertura.html" class="flex items-center gap-3 no-underline" aria-label="Primeiro Passo - página inicial">
+          <span class="marca-simbolo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7 7.5H17M7 12H14M7 16.5H11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M6 3.75H18C19.2426 3.75 20.25 4.75736 20.25 6V18C20.25 19.2426 19.2426 20.25 18 20.25H6C4.75736 20.25 3.75 19.2426 3.75 18V6C3.75 4.75736 4.75736 3.75 6 3.75Z" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </span>
+          <div>
+            <span class="block text-lg font-extrabold text-tinta leading-tight">Primeiro Passo</span>
+            <span class="block text-xs text-suave leading-tight">Rotina em pequenos passos</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-1">
+          <a class="nav-link" href="#como-funciona">Como funciona</a>
+          <a class="nav-link" href="#para-quem">Para quem é</a>
+          <a class="nav-link" href="#entrar">Entrar</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="#entrar" class="btn-marca inline-flex items-center justify-center no-underline text-sm sm:text-base">Acessar o sistema</a>
+        </div>
+      </div>
+      <!-- Navegação mobile -->
+      <nav aria-label="Navegação principal no celular" class="md:hidden flex gap-1 pb-3 -mt-1 overflow-x-auto">
+        <a class="nav-link whitespace-nowrap" href="#como-funciona">Como funciona</a>
+        <a class="nav-link whitespace-nowrap" href="#para-quem">Para quem é</a>
+        <a class="nav-link whitespace-nowrap" href="#entrar">Entrar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- Hero -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 lg:py-20">
+      <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+        <div>
+          <p class="chip mb-5">
+            <span aria-hidden="true" class="inline-block w-2 h-2 rounded-full bg-marca"></span>
+            Um começo pequeno já conta
+          </p>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight text-tinta tracking-tight max-w-xl">
+            Começar a tarefa fica mais fácil quando o próximo passo é claro.
+          </h1>
+          <p class="mt-5 text-lg text-suave max-w-xl leading-relaxed">
+            O <strong class="text-tinta font-semibold">Primeiro Passo</strong> ajuda crianças com dificuldade de início a seguirem a rotina do dia a dia. O adulto organiza a atividade em micro-passos, e a criança vê só o que precisa fazer agora — com um timer visual e silencioso.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-3">
+            <a href="#entrar" class="btn-marca inline-flex items-center justify-center no-underline">
+              Entrar no Primeiro Passo
+            </a>
+            <a href="#como-funciona" class="btn-secundario inline-flex items-center justify-center no-underline">
+              Ver como funciona
+            </a>
+          </div>
+
+          <dl class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-xl">
+            <div>
+              <dt class="text-sm font-semibold text-suave">Para a criança</dt>
+              <dd class="mt-1 text-base font-bold text-tinta">Uma ação por vez</dd>
+            </div>
+            <div>
+              <dt class="text-sm font-semibold text-suave">Para o adulto</dt>
+              <dd class="mt-1 text-base font-bold text-tinta">Rotina organizada</dd>
+            </div>
+            <div>
+              <dt class="text-sm font-semibold text-suave">Sem distrações</dt>
+              <dd class="mt-1 text-base font-bold text-tinta">Sem áudio ou alarme</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Mockup visual do modo criança (demonstração com dados fictícios) -->
+        <div class="hero-ilustra p-5 sm:p-8" aria-label="Exemplo ilustrativo da tela do modo criança" role="img">
+          <div class="card-suave p-5 sm:p-7 max-w-md mx-auto">
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <p class="text-sm font-semibold text-suave">Modo criança</p>
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-concluido text-marcaEscura text-xs font-semibold">2 de 4 concluídas</span>
+            </div>
+
+            <div class="mb-2">
+              <div class="w-full bg-[#EFEBE2] rounded-full h-2.5" aria-hidden="true">
+                <div class="bg-marca h-2.5 rounded-full" style="width: 50%"></div>
+              </div>
+              <p class="sr-only">Progresso: 2 de 4 atividades concluídas.</p>
+            </div>
+
+            <div class="mt-6 text-center">
+              <p class="text-sm font-semibold text-suave mb-2">Próxima atividade</p>
+              <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-marcaClara text-2xl mb-3" aria-hidden="true">
+                <span aria-hidden="true">🪥</span>
+              </div>
+              <h2 class="text-2xl font-extrabold text-tinta">Escovar os dentes</h2>
+              <p class="mt-2 text-suave font-medium">Passo 1 de 3</p>
+
+              <div class="mt-6 bg-marcaClara/60 border border-[#cfe0fb] rounded-2xl px-5 py-6">
+                <p class="text-lg font-semibold text-tinta mb-3">Colocar a pasta na escova</p>
+                <p class="timer-mock" aria-label="Tempo restante: 30 segundos">00:30</p>
+                <p class="mt-2 text-sm text-suave">tempo para este passo</p>
+              </div>
+
+              <div class="mt-6">
+                <button type="button" class="btn-marca w-full text-lg" tabindex="-1" aria-hidden="true">
+                  Começar
+                </button>
+                <p class="mt-3 text-sm text-suave">O timer só começa quando você tocar em Começar.</p>
+              </div>
+            </div>
+          </div>
+          <p class="text-center text-xs text-suave mt-4">Exemplo ilustrativo com dados fictícios.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Como funciona -->
+    <section id="como-funciona" class="bg-white border-y border-borda py-14 sm:py-18">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl">
+          <p class="text-sm font-bold text-marca uppercase tracking-wide" style="letter-spacing: 0.04em;">Como funciona</p>
+          <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold text-tinta">Menos pressão no começo. Mais clareza no passo seguinte.</h2>
+          <p class="mt-4 text-suave text-lg leading-relaxed">O adulto prepara a rotina uma vez. Na hora de fazer, a criança encontra uma tela calma, com uma orientação por vez.</p>
+        </div>
+
+        <div class="mt-10 grid md:grid-cols-3 gap-6">
+          <div class="card-suave p-6">
+            <div class="w-12 h-12 rounded-xl bg-marcaClara text-marcaEscura flex items-center justify-center font-extrabold text-lg mb-4">1</div>
+            <h3 class="text-xl font-bold text-tinta">O adulto cadastra a atividade</h3>
+            <p class="mt-3 text-suave leading-relaxed">Crie atividades como escovar os dentes, tomar banho ou arrumar a mochila, com micro-passos curtos e tempo estimado.</p>
+          </div>
+          <div class="card-suave p-6">
+            <div class="w-12 h-12 rounded-xl bg-marcaClara text-marcaEscura flex items-center justify-center font-extrabold text-lg mb-4">2</div>
+            <h3 class="text-xl font-bold text-tinta">A criança abre o modo criança</h3>
+            <p class="mt-3 text-suave leading-relaxed">A tela mostra apenas a próxima atividade pendente. Sem lista longa, sem botões de edição e sem distrações.</p>
+          </div>
+          <div class="card-suave p-6">
+            <div class="w-12 h-12 rounded-xl bg-marcaClara text-marcaEscura flex items-center justify-center font-extrabold text-lg mb-4">3</div>
+            <h3 class="text-xl font-bold text-tinta">O timer guia cada micro-passo</h3>
+            <p class="mt-3 text-suave leading-relaxed">Ao tocar em <strong class="text-tinta">Começar</strong>, a contagem aparece em texto. Quando termina, o próximo passo vem na sequência.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Para quem é + exemplo de rotina -->
+    <section id="para-quem" class="py-14 sm:py-18">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid lg:grid-cols-2 gap-8 items-start">
+          <div>
+            <p class="text-sm font-bold text-marca uppercase tracking-wide" style="letter-spacing: 0.04em;">Para quem é</p>
+            <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold text-tinta">Feito para a rotina real de casa e do acompanhamento.</h2>
+            <p class="mt-4 text-suave text-lg leading-relaxed">O Primeiro Passo foi pensado para crianças que precisam de apoio para iniciar tarefas, com a participação de quem cuida.</p>
+
+            <ul class="mt-8 space-y-4">
+              <li class="flex gap-4">
+                <span class="mt-1 flex-none w-10 h-10 rounded-xl bg-white border border-borda flex items-center justify-center text-marca" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 12.5a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5Z" stroke="currentColor" stroke-width="1.7"/><path d="M6.5 19c0-2.9 2.46-5 5.5-5s5.5 2.1 5.5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                </span>
+                <div>
+                  <p class="font-bold text-tinta">Pais e responsáveis</p>
+                  <p class="text-suave mt-1">Montam a rotina com linguagem simples e acompanham o que foi concluído.</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="mt-1 flex-none w-10 h-10 rounded-xl bg-white border border-borda flex items-center justify-center text-marca" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 7.5h9M9 12h9M9 16.5h9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M5.25 7.5h.01M5.25 12h.01M5.25 16.5h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                </span>
+                <div>
+                  <p class="font-bold text-tinta">Terapeutas</p>
+                  <p class="text-suave mt-1">Organizam tarefas em passos pequenos, com duração previsível para cada etapa.</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="mt-1 flex-none w-10 h-10 rounded-xl bg-white border border-borda flex items-center justify-center text-marca" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21s-6.5-4.35-6.5-9.4A3.6 3.6 0 0 1 12 9.2a3.6 3.6 0 0 1 6.5 2.4c0 5.05-6.5 9.4-6.5 9.4Z" stroke="currentColor" stroke-width="1.7"/><path d="M9.25 12.25 11 14l3.75-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div>
+                  <p class="font-bold text-tinta">Crianças em fase de autonomia</p>
+                  <p class="text-suave mt-1">Recebem uma instrução clara por vez, com calma e sem estímulos sonoros.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card-suave p-6 sm:p-7">
+            <div class="flex items-start justify-between gap-4 mb-5">
+              <div>
+                <p class="text-sm font-semibold text-suave">Exemplo de rotina</p>
+                <h3 class="text-xl font-extrabold text-tinta mt-1">Manhã da Júlia</h3>
+              </div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#EFEBE2] text-suave text-xs font-semibold">Dados fictícios</span>
+            </div>
+
+            <div class="passo-item">
+              <span class="passo-num" aria-hidden="true">1</span>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-3">
+                  <p class="font-semibold text-tinta"><span aria-hidden="true" class="mr-2">🪥</span>Escovar os dentes</p>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-concluido text-marcaEscura">Concluída</span>
+                </div>
+                <p class="text-sm text-suave mt-1">3 micro-passos · cerca de 2 min</p>
+              </div>
+            </div>
+            <div class="passo-item">
+              <span class="passo-num" aria-hidden="true">2</span>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-3">
+                  <p class="font-semibold text-tinta"><span aria-hidden="true" class="mr-2">🛏️</span>Arrumar a cama</p>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#EFEBE2] text-suave">Pendente</span>
+                </div>
+                <p class="text-sm text-suave mt-1">2 micro-passos · cerca de 3 min</p>
+              </div>
+            </div>
+            <div class="passo-item">
+              <span class="passo-num" aria-hidden="true">3</span>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-3">
+                  <p class="font-semibold text-tinta"><span aria-hidden="true" class="mr-2">🎒</span>Organizar a mochila</p>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#EFEBE2] text-suave">Pendente</span>
+                </div>
+                <p class="text-sm text-suave mt-1">4 micro-passos · cerca de 5 min</p>
+              </div>
+            </div>
+            <div class="passo-item">
+              <span class="passo-num" aria-hidden="true">4</span>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-3">
+                  <p class="font-semibold text-tinta"><span aria-hidden="true" class="mr-2">🥛</span>Tomar café da manhã</p>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#EFEBE2] text-suave">Pendente</span>
+                </div>
+                <p class="text-sm text-suave mt-1">3 micro-passos · cerca de 10 min</p>
+              </div>
+            </div>
+
+            <div class="mt-6 p-4 rounded-xl bg-areia border border-borda">
+              <p class="text-sm text-suave"><span class="font-semibold text-tinta">Progresso de hoje:</span> 1 de 4 concluídas. O próximo passo é pequeno — e já está pronto para começar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Área de entrada / login -->
+    <section id="entrar" class="bg-white border-y border-borda py-14 sm:py-18">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid lg:grid-cols-2 gap-10 items-start">
+          <div>
+            <p class="text-sm font-bold text-marca uppercase tracking-wide" style="letter-spacing: 0.04em;">Acesso</p>
+            <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold text-tinta">Entre para cuidar da rotina</h2>
+            <p class="mt-4 text-suave text-lg leading-relaxed">Pais e terapeutas acessam com e-mail e senha para cadastrar atividades, ajustar micro-passos e abrir o modo criança.</p>
+
+            <div class="mt-8 space-y-4">
+              <div class="flex gap-3">
+                <span class="mt-0.5 text-marca flex-none" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.7"/><path d="m9 12 2 2 4.5-4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <p class="text-suave"><strong class="text-tinta font-semibold">Sem instalação.</strong> Funciona no navegador do celular ou do computador.</p>
+              </div>
+              <div class="flex gap-3">
+                <span class="mt-0.5 text-marca flex-none" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.7"/><path d="m9 12 2 2 4.5-4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <p class="text-suave"><strong class="text-tinta font-semibold">Privado.</strong> Cada conta vê apenas a própria rotina.</p>
+              </div>
+              <div class="flex gap-3">
+                <span class="mt-0.5 text-marca flex-none" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.7"/><path d="m9 12 2 2 4.5-4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <p class="text-suave"><strong class="text-tinta font-semibold">Silencioso.</strong> O timer é visual, sem alarmes ou sons.</p>
+              </div>
+            </div>
+
+            <p class="mt-8 text-sm text-suave bg-areia border border-borda rounded-xl p-4">
+              <strong class="text-tinta">Demonstração:</strong> este formulário é um protótipo visual da página de abertura. No sistema real, o acesso será validado com segurança.
+            </p>
+          </div>
+
+          <div class="card-suave p-6 sm:p-8 max-w-xl lg:ml-auto w-full">
+            <h3 class="text-xl font-extrabold text-tinta">Entrar</h3>
+            <p class="mt-2 text-suave">Use seu e-mail e senha para acessar o painel.</p>
+
+            <form class="mt-6" action="#" method="post" novalidate aria-describedby="aviso-demo">
+              <div class="space-y-5">
+                <div>
+                  <label class="etiqueta" for="email">E-mail <span class="text-[#9B2C2C]" aria-hidden="true">*</span><span class="sr-only">(obrigatório)</span></label>
+                  <input class="input-base" id="email" name="email" type="email" autocomplete="username" maxlength="190" placeholder="nome@exemplo.com" value="ana.responsavel@exemplo.com" required aria-required="true">
+                  <p class="ajuda">Exemplo fictício: ana.responsavel@exemplo.com</p>
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between gap-3 mb-1.5">
+                    <label class="etiqueta mb-0" for="senha">Senha <span class="text-[#9B2C2C]" aria-hidden="true">*</span><span class="sr-only">(obrigatório)</span></label>
+                    <span class="text-sm text-suave" id="dica-senha">mínimo de 8 caracteres</span>
+                  </div>
+                  <input class="input-base" id="senha" name="senha" type="password" autocomplete="current-password" placeholder="Digite sua senha" value="rotina123" required aria-required="true" aria-describedby="dica-senha">
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <input id="lembrar" name="lembrar" type="checkbox" class="mt-1 h-5 w-5 rounded border-borda text-marca" style="accent-color:#1D4ED8;" checked>
+                  <label for="lembrar" class="text-sm text-suave leading-relaxed">
+                    <span class="font-semibold text-tinta block">Lembrar este dispositivo</span>
+                    Use apenas em um aparelho de confiança.
+                  </label>
+                </div>
+
+                <p id="aviso-demo" class="text-sm text-suave">Campos com <span class="text-[#9B2C2C]">*</span> são obrigatórios.</p>
+
+                <button type="button" class="btn-marca w-full" id="btn-entrar">
+                  Entrar
+                </button>
+
+                <p class="text-sm text-suave text-center">
+                  Esqueceu a senha? <span class="text-tinta font-medium">No MVP, peça ajuda ao responsável pelo cadastro.</span>
+                </p>
+              </div>
+            </form>
+
+            <div id="mensagem-demo" class="hidden mt-5 p-4 rounded-xl border" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resumo final -->
+    <section class="py-12">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="card-suave p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div>
+            <h2 class="text-xl font-extrabold text-tinta">Pronto para dar o primeiro passo?</h2>
+            <p class="mt-2 text-suave max-w-2xl">Uma rotina clara reduz a cobrança e aumenta a previsibilidade. Comece com uma atividade pequena.</p>
+          </div>
+          <a href="#entrar" class="btn-marca inline-flex items-center justify-center no-underline flex-none">Ir para o acesso</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-borda bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <p class="font-bold text-tinta">Primeiro Passo</p>
+          <p class="text-sm text-suave mt-1">Protótipo visual da página de abertura · dados fictícios para demonstração.</p>
+        </div>
+        <ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-suave">
+          <li><a class="hover:text-tinta underline-offset-4 hover:underline" href="#como-funciona">Como funciona</a></li>
+          <li><a class="hover:text-tinta underline-offset-4 hover:underline" href="#para-quem">Para quem é</a></li>
+          <li><a class="hover:text-tinta underline-offset-4 hover:underline" href="#entrar">Entrar</a></li>
+        </ul>
+      </div>
+      <p class="mt-6 text-xs text-suave">Sem áudio. Sem alarmes. Interface pensada para ser clara, calma e previsível.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/flyonui@2.4.1/flyonui.js"></script>
+  <script>
+    // Comportamento apenas de demonstração do protótipo (sem envio real).
+    (function () {
+      var btn = document.getElementById('btn-entrar');
+      var msg = document.getElementById('mensagem-demo');
+      var email = document.getElementById('email');
+      var senha = document.getElementById('senha');
+      if (!btn || !msg) return;
+
+      function mostrar(texto, tipo) {
+        msg.className = 'mt-5 p-4 rounded-xl border';
+        if (tipo === 'erro') {
+          msg.classList.add('bg-[#FDECEC]', 'border-[#f2caca]', 'text-[#9B2C2C]');
+          msg.setAttribute('role', 'alert');
+          msg.setAttribute('aria-live', 'assertive');
+        } else {
+          msg.classList.add('bg-[#EFF6FF]', 'border-[#cfe0fb]', 'text-[#1E3A8A]');
+          msg.setAttribute('role', 'status');
+          msg.setAttribute('aria-live', 'polite');
+        }
+        msg.textContent = texto;
+      }
+
+      btn.addEventListener('click', function () {
+        var emailVal = (email.value || '').trim();
+        var senhaVal = (senha.value || '').trim();
+
+        if (!emailVal || !senhaVal) {
+          mostrar('Informe seu e-mail e sua senha para continuar.', 'erro');
+          if (!emailVal) { email.focus(); } else { senha.focus(); }
+          return;
+        }
+        if (emailVal.indexOf('@') === -1) {
+          mostrar('Digite um e-mail válido, como nome@exemplo.com.', 'erro');
+          email.focus();
+          return;
+        }
+
+        mostrar('Protótipo visual: acesso simulado com sucesso. No sistema real, você seria levado ao painel.', 'sucesso');
+      });
+
+      // Permite enviar pelo Enter nos campos para demonstração.
+      [email, senha].forEach(function (campo) {
+        campo.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            btn.click();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

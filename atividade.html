@@ -1,0 +1,480 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editar atividade — Primeiro Passo</title>
+  <meta name="description" content="Cadastre ou edite uma atividade com micro-passos e duração.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/flyonui@2.4.1/flyonui.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Manrope', 'system-ui', 'sans-serif'] },
+          colors: {
+            areia: '#F6F4EF',
+            papel: '#FFFFFF',
+            tinta: '#1F2933',
+            suave: '#52606D',
+            borda: '#D9D4C8',
+            marca: '#1D4ED8',
+            marcaEscura: '#1E3A8A',
+            marcaClara: '#DBEAFE',
+            concluido: '#EFF6FF',
+            perigo: '#9B2C2C',
+            perigoFundo: '#FDECEC'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root { --cor-foco: #0B57D0; }
+    body { font-family: 'Manrope', system-ui, sans-serif; background: #F6F4EF; color: #1F2933; }
+    .skip-link { position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden; }
+    .skip-link:focus { position:fixed; left:16px; top:16px; width:auto; height:auto; padding:12px 16px; background:#1D4ED8; color:#fff; border-radius:10px; z-index:1000; outline:3px solid #0B57D0; outline-offset:3px; }
+    :focus-visible { outline: 3px solid var(--cor-foco); outline-offset: 3px; }
+    .card-suave { background:#fff; border:1px solid #D9D4C8; border-radius:16px; box-shadow:0 1px 2px rgba(31,41,51,.06), 0 8px 24px rgba(31,41,51,.06); }
+    .btn-marca { background:#1D4ED8; color:#fff; border:1px solid #1D4ED8; border-radius:10px; min-height:48px; padding:12px 24px; font-weight:700; transition:background-color 150ms ease; }
+    .btn-marca:hover { background:#1E3A8A; }
+    .btn-marca:disabled { background:#CBD5E1; border-color:#CBD5E1; color:#475569; cursor:not-allowed; }
+    .btn-secundario { background:#fff; color:#1D4ED8; border:1px solid #D9D4C8; border-radius:10px; min-height:44px; padding:10px 16px; font-weight:600; transition:background-color 150ms ease, border-color 150ms ease; }
+    .btn-secundario:hover { background:#F6F4EF; border-color:#bfc7d6; }
+    .btn-discreto { background:transparent; color:#52606D; border:1px solid transparent; border-radius:10px; min-height:44px; padding:10px 12px; font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+    .btn-discreto:hover { color:#1F2933; background:#F6F4EF; }
+    .btn-remover { background:transparent; color:#9B2C2C; border:1px solid transparent; border-radius:10px; min-height:44px; padding:10px 12px; font-weight:600; }
+    .btn-remover:hover { background:#FDECEC; }
+    .btn-remover:disabled { color:#9AA5B1; background:transparent; cursor:not-allowed; text-decoration:none; }
+    .input-base { width:100%; min-height:48px; padding:10px 14px; border:1px solid #D9D4C8; border-radius:8px; background:#fff; color:#1F2933; font-size:1rem; }
+    .input-base::placeholder { color:#7b8794; }
+    .input-base:hover { border-color:#9aa5b1; }
+    .input-base[aria-invalid="true"], .input-base.erro { border:2px solid #9B2C2C; padding:9px 13px; }
+    .etiqueta-campo { display:block; font-weight:600; margin-bottom:6px; color:#1F2933; font-size:0.95rem; }
+    .ajuda { font-size:0.875rem; color:#52606D; margin-top:6px; }
+    .erro-campo { font-size:0.875rem; color:#9B2C2C; margin-top:6px; }
+    .obrigatorio { color:#9B2C2C; }
+    .marca-simbolo { width:40px; height:40px; border-radius:12px; background:#1D4ED8; color:#fff; display:inline-flex; align-items:center; justify-content:center; }
+    .nav-link { color:#52606D; font-weight:600; padding:10px 8px; border-radius:8px; text-decoration:none; }
+    .nav-link:hover { color:#1F2933; background:#F6F4EF; }
+    .passo-card { background:#FBFAF7; border:1px solid #E7E2D9; border-radius:14px; padding:16px; }
+    .passo-numero { display:inline-flex; align-items:center; justify-content:center; min-width:32px; height:32px; padding:0 10px; border-radius:999px; background:#DBEAFE; color:#1E3A8A; font-size:0.875rem; font-weight:700; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(1px,1px,1px,1px); white-space:nowrap; border:0; }
+    @media (prefers-reduced-motion: reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
+  </style>
+</head>
+<body class="min-h-screen">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="bg-white border-b border-borda">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between min-h-[72px] gap-4 py-3 flex-wrap">
+        <a href="painel.html" class="flex items-center gap-3 no-underline" aria-label="Primeiro Passo - ir para o painel">
+          <span class="marca-simbolo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7 7.5H17M7 12H14M7 16.5H11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M6 3.75H18C19.2426 3.75 20.25 4.75736 20.25 6V18C20.25 19.2426 19.2426 20.25 18 20.25H6C4.75736 20.25 3.75 19.2426 3.75 18V6C3.75 4.75736 4.75736 3.75 6 3.75Z" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </span>
+          <div>
+            <span class="block text-lg font-extrabold text-tinta leading-tight">Primeiro Passo</span>
+            <span class="block text-xs text-suave leading-tight">Painel do adulto</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-3 sm:gap-4 ml-auto">
+          <div class="text-right">
+            <p class="text-sm font-semibold text-tinta">Ana</p>
+            <p class="text-xs text-suave">Responsável</p>
+          </div>
+          <button type="button" class="btn-secundario" id="btn-sair" aria-label="Sair da conta">Sair</button>
+        </div>
+      </div>
+
+      <nav aria-label="Navegação do painel" class="flex gap-1 pb-3 -mt-1 overflow-x-auto">
+        <a class="nav-link whitespace-nowrap" href="painel.html">Painel</a>
+        <a class="nav-link whitespace-nowrap" href="atividade.html" aria-current="page">Atividade</a>
+        <a class="nav-link whitespace-nowrap" href="abertura.html">Página de abertura</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1" class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+    <a href="painel.html" class="inline-flex items-center gap-2 text-marca font-semibold no-underline hover:underline mb-6">
+      <span aria-hidden="true">←</span> Voltar ao painel
+    </a>
+
+    <div id="mensagem-form" class="hidden mb-6 p-4 rounded-xl border" role="status" aria-live="polite"></div>
+
+    <div class="mb-6">
+      <p class="text-sm font-semibold text-marca mb-2">Organização da rotina</p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-tinta">Editar atividade</h1>
+      <p class="mt-2 text-suave text-lg max-w-2xl">Ajuste o título, o ícone e os micro-passos. Passos curtos e claros ajudam no começo da tarefa.</p>
+    </div>
+
+    <form id="form-atividade" class="space-y-6" action="#" method="post" novalidate>
+      <p class="text-sm text-suave">Campos com <span class="obrigatorio">*</span> são obrigatórios.</p>
+
+      <!-- Dados da atividade -->
+      <section class="card-suave p-5 sm:p-6" aria-labelledby="titulo-dados">
+        <h2 id="titulo-dados" class="text-xl font-bold text-tinta">Dados da atividade</h2>
+        <p class="mt-1 text-suave">Essas informações aparecem no painel e no modo criança.</p>
+
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-12 gap-5">
+          <div class="md:col-span-6">
+            <label class="etiqueta-campo" for="titulo">Título <span class="obrigatorio">*</span></label>
+            <input class="input-base" id="titulo" name="titulo" type="text" maxlength="150" required aria-required="true" value="Escovar os dentes" placeholder="Ex.: Escovar os dentes" autocomplete="off">
+            <p class="ajuda">Use um nome simples e direto.</p>
+            <p class="erro-campo hidden" id="erro-titulo"></p>
+          </div>
+
+          <div class="md:col-span-4">
+            <label class="etiqueta-campo" for="icone">Ícone <span class="obrigatorio">*</span></label>
+            <select class="input-base" id="icone" name="icone" required aria-required="true">
+              <option value="" disabled>Selecione um ícone</option>
+              <option value="📚">📚 Estudo</option>
+              <option value="🪥" selected>🪥 Escovar os dentes</option>
+              <option value="🛁">🛁 Banho</option>
+              <option value="🍽️">🍽️ Refeição</option>
+              <option value="🎒">🎒 Mochila</option>
+              <option value="📝">📝 Tarefa</option>
+              <option value="🌙">🌙 Dormir</option>
+            </select>
+            <p class="ajuda">Escolha um ícone da lista.</p>
+            <p class="erro-campo hidden" id="erro-icone"></p>
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="etiqueta-campo" for="ordem">Ordem</label>
+            <input class="input-base" id="ordem" name="ordem" type="number" min="0" step="1" value="1" inputmode="numeric">
+            <p class="ajuda">Menor aparece antes.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Micro-passos -->
+      <section class="card-suave p-5 sm:p-6" aria-labelledby="titulo-passos">
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+          <div>
+            <h2 id="titulo-passos" class="text-xl font-bold text-tinta">Micro-passos</h2>
+            <p class="mt-1 text-suave">Cada linha vira um passo no timer. A ordem abaixo é a ordem que a criança verá.</p>
+          </div>
+          <p class="text-sm text-suave bg-areia border border-borda rounded-lg px-3 py-2" id="resumo-passos">3 micro-passos</p>
+        </div>
+
+        <fieldset class="mt-6 min-w-0">
+          <legend class="sr-only">Lista de micro-passos</legend>
+
+          <div id="lista-passos" class="space-y-4">
+            <!-- Passo 1 -->
+            <div class="passo-card" data-passo>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3">
+                  <span class="passo-numero" data-passo-numero>Passo 1</span>
+                  <p class="text-sm text-suave">O que fazer e por quanto tempo.</p>
+                </div>
+                <button type="button" class="btn-remover" data-action="remover-passo" aria-label="Remover passo 1">
+                  Remover
+                </button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                <div class="md:col-span-8">
+                  <label class="etiqueta-campo" data-label-texto for="passo-texto-1">Texto do passo <span class="obrigatorio">*</span></label>
+                  <input class="input-base" id="passo-texto-1" name="passos[0][texto]" type="text" maxlength="255" required aria-required="true" value="Pegar a escova e a pasta de dente" placeholder="Ex.: Pegar a escova">
+                  <p class="erro-campo hidden" data-erro-texto></p>
+                </div>
+                <div class="md:col-span-4">
+                  <label class="etiqueta-campo" data-label-duracao for="passo-duracao-1">Duração (segundos) <span class="obrigatorio">*</span></label>
+                  <div class="flex items-center gap-3">
+                    <input class="input-base" id="passo-duracao-1" name="passos[0][duracao_segundos]" type="number" min="1" max="3600" step="1" required aria-required="true" value="30" inputmode="numeric">
+                    <span class="text-sm text-suave font-medium whitespace-nowrap" aria-hidden="true">seg.</span>
+                  </div>
+                  <p class="ajuda">Entre 1 e 3600 segundos.</p>
+                  <p class="erro-campo hidden" data-erro-duracao></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Passo 2 -->
+            <div class="passo-card" data-passo>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3">
+                  <span class="passo-numero" data-passo-numero>Passo 2</span>
+                  <p class="text-sm text-suave">O que fazer e por quanto tempo.</p>
+                </div>
+                <button type="button" class="btn-remover" data-action="remover-passo" aria-label="Remover passo 2">
+                  Remover
+                </button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                <div class="md:col-span-8">
+                  <label class="etiqueta-campo" data-label-texto for="passo-texto-2">Texto do passo <span class="obrigatorio">*</span></label>
+                  <input class="input-base" id="passo-texto-2" name="passos[1][texto]" type="text" maxlength="255" required aria-required="true" value="Colocar a pasta na escova" placeholder="Descreva a ação">
+                  <p class="erro-campo hidden" data-erro-texto></p>
+                </div>
+                <div class="md:col-span-4">
+                  <label class="etiqueta-campo" data-label-duracao for="passo-duracao-2">Duração (segundos) <span class="obrigatorio">*</span></label>
+                  <div class="flex items-center gap-3">
+                    <input class="input-base" id="passo-duracao-2" name="passos[1][duracao_segundos]" type="number" min="1" max="3600" step="1" required aria-required="true" value="20" inputmode="numeric">
+                    <span class="text-sm text-suave font-medium whitespace-nowrap" aria-hidden="true">seg.</span>
+                  </div>
+                  <p class="ajuda">Entre 1 e 3600 segundos.</p>
+                  <p class="erro-campo hidden" data-erro-duracao></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Passo 3 -->
+            <div class="passo-card" data-passo>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3">
+                  <span class="passo-numero" data-passo-numero>Passo 3</span>
+                  <p class="text-sm text-suave">O que fazer e por quanto tempo.</p>
+                </div>
+                <button type="button" class="btn-remover" data-action="remover-passo" aria-label="Remover passo 3">
+                  Remover
+                </button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                <div class="md:col-span-8">
+                  <label class="etiqueta-campo" data-label-texto for="passo-texto-3">Texto do passo <span class="obrigatorio">*</span></label>
+                  <input class="input-base" id="passo-texto-3" name="passos[2][texto]" type="text" maxlength="255" required aria-required="true" value="Escovar os dentes com calma" placeholder="Descreva a ação">
+                  <p class="erro-campo hidden" data-erro-texto></p>
+                </div>
+                <div class="md:col-span-4">
+                  <label class="etiqueta-campo" data-label-duracao for="passo-duracao-3">Duração (segundos) <span class="obrigatorio">*</span></label>
+                  <div class="flex items-center gap-3">
+                    <input class="input-base" id="passo-duracao-3" name="passos[2][duracao_segundos]" type="number" min="1" max="3600" step="1" required aria-required="true" value="120" inputmode="numeric">
+                    <span class="text-sm text-suave font-medium whitespace-nowrap" aria-hidden="true">seg.</span>
+                  </div>
+                  <p class="ajuda">Entre 1 e 3600 segundos.</p>
+                  <p class="erro-campo hidden" data-erro-duracao></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <button type="button" class="btn-secundario w-full sm:w-auto" id="btn-adicionar-passo">
+              + Adicionar micro-passo
+            </button>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- Ações -->
+      <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-4 pt-2">
+        <a href="painel.html" class="btn-discreto inline-flex items-center justify-center no-underline" id="link-cancelar">Cancelar</a>
+        <button type="submit" class="btn-marca w-full sm:w-auto">Salvar atividade</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="border-t border-borda bg-white mt-8">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <p class="text-sm text-suave">Primeiro Passo · Protótipo visual do formulário de atividade</p>
+      <p class="text-sm text-suave">Dados fictícios para demonstração.</p>
+    </div>
+  </footer>
+
+  <template id="template-passo">
+    <div class="passo-card" data-passo>
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div class="flex items-center gap-3">
+          <span class="passo-numero" data-passo-numero>Passo</span>
+          <p class="text-sm text-suave">O que fazer e por quanto tempo.</p>
+        </div>
+        <button type="button" class="btn-remover" data-action="remover-passo">
+          Remover
+        </button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div class="md:col-span-8">
+          <label class="etiqueta-campo" data-label-texto>Texto do passo <span class="obrigatorio">*</span></label>
+          <input class="input-base" data-input-texto type="text" maxlength="255" required aria-required="true" value="" placeholder="Descreva a ação">
+          <p class="erro-campo hidden" data-erro-texto></p>
+        </div>
+        <div class="md:col-span-4">
+          <label class="etiqueta-campo" data-label-duracao>Duração (segundos) <span class="obrigatorio">*</span></label>
+          <div class="flex items-center gap-3">
+            <input class="input-base" data-input-duracao type="number" min="1" max="3600" step="1" required aria-required="true" value="30" inputmode="numeric">
+            <span class="text-sm text-suave font-medium whitespace-nowrap" aria-hidden="true">seg.</span>
+          </div>
+          <p class="ajuda">Entre 1 e 3600 segundos.</p>
+          <p class="erro-campo hidden" data-erro-duracao></p>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/flyonui@2.4.1/flyonui.js"></script>
+  <script>
+    // Protótipo visual: interações locais para demonstração (sem persistência real).
+    (function () {
+      var lista = document.getElementById('lista-passos');
+      var template = document.getElementById('template-passo');
+      var btnAdicionar = document.getElementById('btn-adicionar-passo');
+      var resumo = document.getElementById('resumo-passos');
+      var form = document.getElementById('form-atividade');
+      var msg = document.getElementById('mensagem-form');
+      var contador = lista.querySelectorAll('[data-passo]').length;
+
+      function mostrarMensagem(texto, tipo) {
+        msg.className = 'mb-6 p-4 rounded-xl border';
+        if (tipo === 'erro') {
+          msg.classList.add('bg-[#FDECEC]', 'border-[#f2caca]', 'text-[#9B2C2C]');
+          msg.setAttribute('role', 'alert');
+          msg.setAttribute('aria-live', 'assertive');
+        } else {
+          msg.classList.add('bg-[#EFF6FF]', 'border-[#cfe0fb]', 'text-[#1E3A8A]');
+          msg.setAttribute('role', 'status');
+          msg.setAttribute('aria-live', 'polite');
+        }
+        msg.textContent = texto;
+        msg.scrollIntoView({ block: 'nearest' });
+      }
+
+      function atualizarPassos() {
+        var passos = lista.querySelectorAll('[data-passo]');
+        passos.forEach(function (passo, index) {
+          var n = index + 1;
+          var numero = passo.querySelector('[data-passo-numero]');
+          var labelTexto = passo.querySelector('[data-label-texto]');
+          var labelDuracao = passo.querySelector('[data-label-duracao]');
+          var inputTexto = passo.querySelector('[data-input-texto]') || passo.querySelector('input[name*="[texto]"]');
+          var inputDuracao = passo.querySelector('[data-input-duracao]') || passo.querySelector('input[name*="[duracao_segundos]"]');
+          var btnRemover = passo.querySelector('[data-action="remover-passo"]');
+          var idTexto = 'passo-texto-' + n;
+          var idDuracao = 'passo-duracao-' + n;
+
+          numero.textContent = 'Passo ' + n;
+          if (labelTexto) { labelTexto.setAttribute('for', idTexto); }
+          if (labelDuracao) { labelDuracao.setAttribute('for', idDuracao); }
+          if (inputTexto) { inputTexto.id = idTexto; inputTexto.name = 'passos[' + index + '][texto]'; }
+          if (inputDuracao) { inputDuracao.id = idDuracao; inputDuracao.name = 'passos[' + index + '][duracao_segundos]'; }
+          if (btnRemover) {
+            btnRemover.setAttribute('aria-label', 'Remover passo ' + n);
+            btnRemover.disabled = passos.length === 1;
+          }
+        });
+        resumo.textContent = passos.length + (passos.length === 1 ? ' micro-passo' : ' micro-passos');
+      }
+
+      function limparErros() {
+        form.querySelectorAll('.erro-campo').forEach(function (el) {
+          el.textContent = '';
+          el.classList.add('hidden');
+        });
+        form.querySelectorAll('[aria-invalid="true"]').forEach(function (el) {
+          el.removeAttribute('aria-invalid');
+          el.classList.remove('erro');
+        });
+      }
+
+      function mostrarErroCampo(campo, elementoErro, mensagem) {
+        if (elementoErro) {
+          elementoErro.textContent = mensagem;
+          elementoErro.classList.remove('hidden');
+        }
+        if (campo) {
+          campo.setAttribute('aria-invalid', 'true');
+          campo.classList.add('erro');
+        }
+      }
+
+      btnAdicionar.addEventListener('click', function () {
+        contador += 1;
+        var frag = template.content.cloneNode(true);
+        var passo = frag.querySelector('[data-passo]');
+        var inputTexto = passo.querySelector('[data-input-texto]');
+        var inputDuracao = passo.querySelector('[data-input-duracao]');
+        // garantir ids únicos iniciais antes de reindexar
+        inputTexto.id = 'passo-texto-novo-' + contador;
+        inputDuracao.id = 'passo-duracao-novo-' + contador;
+        lista.appendChild(frag);
+        atualizarPassos();
+        var novo = lista.querySelectorAll('[data-passo]');
+        var ultimoTexto = novo[novo.length - 1].querySelector('input[name*="[texto]"]');
+        if (ultimoTexto) ultimoTexto.focus();
+      });
+
+      lista.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-action="remover-passo"]');
+        if (!btn) return;
+        var passos = lista.querySelectorAll('[data-passo]');
+        if (passos.length <= 1) return;
+        var passo = btn.closest('[data-passo]');
+        var proximoFoco = passo.nextElementSibling || passo.previousElementSibling;
+        passo.remove();
+        atualizarPassos();
+        if (proximoFoco) {
+          var foco = proximoFoco.querySelector('input[name*="[texto]"]');
+          if (foco) foco.focus();
+        }
+        mostrarMensagem('Micro-passo removido. Revise a ordem antes de salvar.', 'sucesso');
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        limparErros();
+        var erros = [];
+        var primeiroInvalido = null;
+
+        var titulo = document.getElementById('titulo');
+        var icone = document.getElementById('icone');
+        if (!titulo.value.trim()) {
+          erros.push('Informe um título para a atividade.');
+          mostrarErroCampo(titulo, document.getElementById('erro-titulo'), 'Informe um título para a atividade.');
+          primeiroInvalido = primeiroInvalido || titulo;
+        }
+        if (!icone.value) {
+          erros.push('Escolha um ícone da lista.');
+          mostrarErroCampo(icone, document.getElementById('erro-icone'), 'Escolha um ícone da lista.');
+          primeiroInvalido = primeiroInvalido || icone;
+        }
+
+        var passos = lista.querySelectorAll('[data-passo]');
+        if (passos.length === 0) {
+          erros.push('Adicione pelo menos um micro-passo.');
+        }
+
+        passos.forEach(function (passo, index) {
+          var texto = passo.querySelector('input[name*="[texto]"]');
+          var duracao = passo.querySelector('input[name*="[duracao_segundos]"]');
+          var erroTexto = passo.querySelector('[data-erro-texto]');
+          var erroDuracao = passo.querySelector('[data-erro-duracao]');
+          var n = index + 1;
+          if (!texto.value.trim()) {
+            erros.push('Informe o texto do micro-passo ' + n + '.');
+            mostrarErroCampo(texto, erroTexto, 'Informe o texto do micro-passo.');
+            primeiroInvalido = primeiroInvalido || texto;
+          }
+          var valor = Number(duracao.value);
+          if (!duracao.value || !Number.isInteger(valor) || valor < 1 || valor > 3600) {
+            erros.push('A duração do micro-passo ' + n + ' deve ser entre 1 e 3600 segundos.');
+            mostrarErroCampo(duracao, erroDuracao, 'A duração deve ser um número entre 1 e 3600 segundos.');
+            primeiroInvalido = primeiroInvalido || duracao;
+          }
+        });
+
+        if (erros.length > 0) {
+          mostrarMensagem('Corrija os campos destacados antes de salvar. ' + erros[0], 'erro');
+          if (primeiroInvalido) primeiroInvalido.focus();
+          return;
+        }
+
+        mostrarMensagem('Protótipo visual: atividade validada com sucesso. No sistema real, os dados seriam salvos e você voltaria ao painel.', 'sucesso');
+      });
+
+      document.getElementById('btn-sair').addEventListener('click', function () {
+        mostrarMensagem('Protótipo visual: saída simulada. No sistema real, a sessão seria encerrada com segurança.', 'sucesso');
+      });
+
+      atualizarPassos();
+    })();
+  </script>
+</body>
+</html>

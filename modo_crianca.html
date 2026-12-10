@@ -1,0 +1,353 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modo criança — Primeiro Passo</title>
+  <meta name="description" content="Modo criança do Primeiro Passo: veja a próxima atividade e siga um passo por vez.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/flyonui@2.4.1/flyonui.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Manrope', 'system-ui', 'sans-serif'] },
+          colors: {
+            areia: '#F6F4EF',
+            papel: '#FFFFFF',
+            tinta: '#1F2933',
+            suave: '#52606D',
+            borda: '#D9D4C8',
+            marca: '#1D4ED8',
+            marcaEscura: '#1E3A8A',
+            marcaClara: '#DBEAFE',
+            concluido: '#EFF6FF'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root { --cor-foco: #0B57D0; }
+    body { font-family: 'Manrope', system-ui, sans-serif; background: #F6F4EF; color: #1F2933; }
+    .skip-link { position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden; }
+    .skip-link:focus { position:fixed; left:16px; top:16px; width:auto; height:auto; padding:12px 16px; background:#1D4ED8; color:#fff; border-radius:10px; z-index:1000; outline:3px solid #0B57D0; outline-offset:3px; }
+    :focus-visible { outline: 3px solid var(--cor-foco); outline-offset: 3px; }
+    .card-suave { background:#fff; border:1px solid #D9D4C8; border-radius:16px; box-shadow:0 1px 2px rgba(31,41,51,.06), 0 8px 24px rgba(31,41,51,.06); }
+    .btn-marca { background:#1D4ED8; color:#fff; border:1px solid #1D4ED8; border-radius:10px; min-height:52px; padding:14px 28px; font-weight:700; font-size:1.125rem; transition:background-color 150ms ease; }
+    .btn-marca:hover { background:#1E3A8A; }
+    .btn-marca:active { background:#18327a; }
+    .btn-marca:disabled { background:#CBD5E1; border-color:#CBD5E1; color:#475569; cursor:not-allowed; }
+    .btn-discreto { background:transparent; color:#52606D; border:1px solid transparent; border-radius:10px; min-height:44px; padding:10px 12px; font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+    .btn-discreto:hover { color:#1F2933; background:#EFEBE2; }
+    .marca-simbolo { width:40px; height:40px; border-radius:12px; background:#1D4ED8; color:#fff; display:inline-flex; align-items:center; justify-content:center; }
+    .timer-painel { background:#DBEAFE; border:1px solid #bfd7fb; border-radius:16px; padding:24px 20px; }
+    .timer-digitos {
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(2.75rem, 8vw, 4.5rem);
+      line-height: 1;
+      font-weight: 800;
+      color: #1E3A8A;
+      letter-spacing: -0.02em;
+    }
+    .passo-atual { background:#F8FAFC; border:1px solid #D9E5F7; border-radius:14px; padding:20px; }
+    .etiqueta-campo { display:block; font-weight:600; margin-bottom:6px; color:#1F2933; font-size:0.95rem; }
+    .input-base { width:100%; min-height:48px; padding:10px 14px; border:1px solid #D9D4C8; border-radius:8px; background:#fff; color:#1F2933; font-size:1rem; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(1px,1px,1px,1px); white-space:nowrap; border:0; }
+    .status-chip { display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:999px; background:#EFF6FF; color:#1E40AF; font-size:0.875rem; font-weight:700; }
+    @media (prefers-reduced-motion: reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
+  </style>
+</head>
+<body class="min-h-screen">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="bg-white border-b border-borda">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between min-h-[72px] gap-4 py-3">
+        <div class="flex items-center gap-3">
+          <span class="marca-simbolo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7 7.5H17M7 12H14M7 16.5H11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M6 3.75H18C19.2426 3.75 20.25 4.75736 20.25 6V18C20.25 19.2426 19.2426 20.25 18 20.25H6C4.75736 20.25 3.75 19.2426 3.75 18V6C3.75 4.75736 4.75736 3.75 6 3.75Z" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </span>
+          <div>
+            <p class="text-lg font-extrabold text-tinta leading-tight">Primeiro Passo</p>
+            <p class="text-xs text-suave leading-tight">Modo criança</p>
+          </div>
+        </div>
+        <p class="text-sm font-semibold text-suave bg-areia border border-borda rounded-full px-3 py-2">Olá, Júlia</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1" class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+    <div id="mensagem-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="mensagem-visivel" class="hidden mb-6 p-4 rounded-xl border bg-[#EFF6FF] border-[#cfe0fb] text-[#1E3A8A]" role="status" aria-live="polite"></div>
+
+    <!-- Progresso -->
+    <section class="mb-6" aria-labelledby="titulo-progresso">
+      <div class="flex items-end justify-between gap-4 mb-3">
+        <div>
+          <h2 id="titulo-progresso" class="text-base font-bold text-tinta">Progresso de hoje</h2>
+          <p class="text-suave mt-1" id="texto-progresso"><span class="font-semibold text-tinta" id="contagem-progresso">2 de 4</span> concluídas</p>
+        </div>
+        <p class="text-sm text-suave" id="rotina-nome">Rotina da manhã</p>
+      </div>
+      <div class="w-full bg-[#EFEBE2] rounded-full h-3" role="progressbar" aria-label="Atividades concluídas" aria-valuemin="0" aria-valuemax="4" aria-valuenow="2" id="barra-progresso">
+        <div class="bg-marca h-3 rounded-full" id="barra-preenchimento" style="width: 50%; transition: width 200ms ease;"></div>
+      </div>
+    </section>
+
+    <!-- Cartão principal -->
+    <section class="card-suave p-5 sm:p-8" aria-labelledby="titulo-atividade" id="cartao-atividade">
+      <div class="max-w-2xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <p class="status-chip">
+            <span aria-hidden="true" class="inline-block w-2 h-2 rounded-full bg-marca"></span>
+            Próxima atividade
+          </p>
+          <p class="text-sm font-semibold text-suave" id="indicador-passo">Passo <span id="passo-atual-num">1</span> de <span id="passo-total-num">3</span></p>
+        </div>
+
+        <div class="text-center">
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-marcaClara text-3xl mb-4" aria-hidden="true">
+            <span id="atividade-icone">🪥</span>
+          </div>
+          <h1 id="titulo-atividade" class="text-3xl sm:text-4xl font-extrabold text-tinta leading-tight">Escovar os dentes</h1>
+          <p class="mt-3 text-suave text-base">Faça um passo por vez. Quando o tempo acabar, o próximo passo aparece.</p>
+        </div>
+
+        <div class="passo-atual mt-8" aria-labelledby="titulo-passo-atual">
+          <p id="titulo-passo-atual" class="text-sm font-bold text-marca uppercase tracking-wide" style="letter-spacing: 0.04em;">Passo atual</p>
+          <p class="mt-3 text-2xl sm:text-3xl font-bold text-tinta leading-snug" id="texto-passo">Pegar a escova e a pasta de dente</p>
+          <p class="mt-3 text-suave" id="dica-passo">Quando estiver pronto, toque em Começar.</p>
+        </div>
+
+        <div class="timer-painel mt-6 text-center">
+          <p class="etiqueta-campo text-center mb-2" id="label-timer">Tempo deste passo</p>
+          <div id="timer-valor" class="timer-digitos" role="timer" aria-labelledby="label-timer" aria-describedby="timer-ajuda" aria-live="off">00:30</div>
+          <p class="mt-3 text-sm text-suave" id="timer-ajuda">O timer só começa quando você tocar em Começar.</p>
+        </div>
+
+        <div class="mt-8">
+          <button type="button" class="btn-marca w-full" id="btn-comecar" aria-describedby="timer-ajuda">
+            Começar
+          </button>
+          <p class="mt-4 text-sm text-suave text-center" id="estado-botao">Botão principal: inicia a contagem do passo atual.</p>
+        </div>
+
+        <!-- Resumo dos passos (apoio visual, sem controles extras) -->
+        <div class="mt-8 border-t border-borda pt-6">
+          <p class="text-sm font-semibold text-suave mb-3">Passos desta atividade</p>
+          <ol class="space-y-3" id="lista-passos" aria-label="Passos da atividade Escovar os dentes">
+            <li class="flex items-start gap-3" data-passo-indice="0">
+              <span class="flex-none w-8 h-8 rounded-full bg-marcaClara text-marcaEscura flex items-center justify-center text-sm font-bold" data-passo-badge>1</span>
+              <div>
+                <p class="font-semibold text-tinta" data-passo-nome>Pegar a escova e a pasta de dente</p>
+                <p class="text-sm text-suave" data-passo-duracao>30 segundos</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3" data-passo-indice="1">
+              <span class="flex-none w-8 h-8 rounded-full bg-[#EFEBE2] text-suave flex items-center justify-center text-sm font-bold" data-passo-badge>2</span>
+              <div>
+                <p class="font-medium text-tinta" data-passo-nome>Colocar a pasta na escova</p>
+                <p class="text-sm text-suave" data-passo-duracao>20 segundos</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3" data-passo-indice="2">
+              <span class="flex-none w-8 h-8 rounded-full bg-[#EFEBE2] text-suave flex items-center justify-center text-sm font-bold" data-passo-badge>3</span>
+              <div>
+                <p class="font-medium text-tinta" data-passo-nome>Escovar os dentes com calma</p>
+                <p class="text-sm text-suave" data-passo-duracao>120 segundos</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Estado final (oculto inicialmente) -->
+    <section class="card-suave p-8 sm:p-10 text-center hidden" id="estado-final" aria-labelledby="titulo-final">
+      <div class="max-w-md mx-auto">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-concluido text-marcaEscura text-2xl mb-4" aria-hidden="true">✓</div>
+        <h2 id="titulo-final" class="text-3xl font-extrabold text-tinta">Tudo concluído.</h2>
+        <p class="mt-3 text-suave text-lg" id="texto-final">Você terminou as atividades de agora. Bom trabalho.</p>
+        <p class="mt-6 text-sm text-suave">Quando quiser, peça a um adulto para abrir a próxima rotina.</p>
+      </div>
+    </section>
+
+    <div class="mt-8 flex justify-center">
+      <a href="painel.html" class="btn-discreto inline-flex items-center justify-center no-underline" id="link-sair-modo">Sair do modo criança</a>
+    </div>
+  </main>
+
+  <footer class="border-t border-borda bg-white mt-4">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <p class="text-sm text-suave">Primeiro Passo · Modo criança</p>
+      <p class="text-sm text-suave">Sem áudio. Sem alarmes. Só o próximo passo.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/flyonui@2.4.1/flyonui.js"></script>
+  <script>
+    // Protótipo visual: timer local para demonstração (sem persistência real e sem áudio).
+    (function () {
+      var passos = [
+        { texto: 'Pegar a escova e a pasta de dente', duracao: 30, dica: 'Quando estiver pronto, toque em Começar.' },
+        { texto: 'Colocar a pasta na escova', duracao: 20, dica: 'Aperte a pasta com cuidado sobre a escova.' },
+        { texto: 'Escovar os dentes com calma', duracao: 120, dica: 'Faça movimentos suaves em todos os lados.' }
+      ];
+
+      var indice = 0;
+      var restante = passos[0].duracao;
+      var intervalo = null;
+      var emAndamento = false;
+
+      var timerEl = document.getElementById('timer-valor');
+      var passoTexto = document.getElementById('texto-passo');
+      var dicaPasso = document.getElementById('dica-passo');
+      var passoAtualNum = document.getElementById('passo-atual-num');
+      var passoTotalNum = document.getElementById('passo-total-num');
+      var btn = document.getElementById('btn-comecar');
+      var statusVivo = document.getElementById('mensagem-status');
+      var msgVisivel = document.getElementById('mensagem-visivel');
+      var estadoBotao = document.getElementById('estado-botao');
+      var barra = document.getElementById('barra-progresso');
+      var barraPreenchimento = document.getElementById('barra-preenchimento');
+      var contagem = document.getElementById('contagem-progresso');
+      var cartao = document.getElementById('cartao-atividade');
+      var estadoFinal = document.getElementById('estado-final');
+      var listaItens = Array.prototype.slice.call(document.querySelectorAll('[data-passo-indice]'));
+
+      passoTotalNum.textContent = String(passos.length);
+
+      function formatar(segundos) {
+        var s = Math.max(0, Math.floor(segundos));
+        var m = Math.floor(s / 60);
+        var r = s % 60;
+        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+      }
+
+      function anunciar(texto) {
+        statusVivo.textContent = '';
+        window.setTimeout(function () { statusVivo.textContent = texto; }, 30);
+      }
+
+      function mostrarMensagem(texto) {
+        msgVisivel.textContent = texto;
+        msgVisivel.classList.remove('hidden');
+      }
+
+      function limparMensagem() {
+        msgVisivel.textContent = '';
+        msgVisivel.classList.add('hidden');
+      }
+
+      function atualizarLista() {
+        listaItens.forEach(function (item, i) {
+          var badge = item.querySelector('[data-passo-badge]');
+          var nome = item.querySelector('[data-passo-nome]');
+          badge.className = 'flex-none w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold';
+          nome.className = 'text-tinta';
+          if (i < indice) {
+            badge.classList.add('bg-[#EFF6FF]', 'text-[#1E40AF]');
+            badge.textContent = '✓';
+            nome.classList.add('font-medium');
+          } else if (i === indice) {
+            badge.classList.add('bg-marcaClara', 'text-marcaEscura');
+            badge.textContent = String(i + 1);
+            nome.classList.add('font-semibold');
+          } else {
+            badge.classList.add('bg-[#EFEBE2]', 'text-suave');
+            badge.textContent = String(i + 1);
+            nome.classList.add('font-medium');
+          }
+        });
+      }
+
+      function renderizarPasso() {
+        var passo = passos[indice];
+        restante = passo.duracao;
+        passoTexto.textContent = passo.texto;
+        dicaPasso.textContent = passo.dica;
+        passoAtualNum.textContent = String(indice + 1);
+        timerEl.textContent = formatar(restante);
+        btn.disabled = false;
+        btn.textContent = 'Começar';
+        estadoBotao.textContent = 'Botão principal: inicia a contagem do passo atual.';
+        atualizarLista();
+      }
+
+      function concluirAtividade() {
+        emAndamento = false;
+        btn.disabled = false;
+        cartao.classList.add('hidden');
+        estadoFinal.classList.remove('hidden');
+        contagem.textContent = '3 de 4';
+        barra.setAttribute('aria-valuenow', '3');
+        barraPreenchimento.style.width = '75%';
+        mostrarMensagem('Atividade concluída. Você pode seguir para a próxima atividade com um adulto.');
+        anunciar('Atividade concluída. Tudo pronto por agora.');
+        document.getElementById('link-sair-modo').focus();
+      }
+
+      function proximoPasso() {
+        indice += 1;
+        if (indice >= passos.length) {
+          concluirAtividade();
+          return;
+        }
+        renderizarPasso();
+        anunciar('Próximo passo: ' + passos[indice].texto);
+        mostrarMensagem('Passo anterior concluído. Agora: passo ' + (indice + 1) + ' de ' + passos.length + '.');
+        iniciarContagem(true);
+      }
+
+      function tick() {
+        restante -= 1;
+        if (restante <= 0) {
+          timerEl.textContent = '00:00';
+          window.clearInterval(intervalo);
+          intervalo = null;
+          emAndamento = false;
+          proximoPasso();
+          return;
+        }
+        timerEl.textContent = formatar(restante);
+      }
+
+      function iniciarContagem(automatico) {
+        if (emAndamento) return;
+        limparMensagem();
+        emAndamento = true;
+        btn.disabled = true;
+        btn.textContent = 'Em andamento';
+        estadoBotao.textContent = automatico ? 'O próximo passo começou automaticamente.' : 'Contagem em andamento. Você pode acompanhar o tempo na tela.';
+        anunciar((automatico ? 'Próximo passo iniciado. ' : 'Contagem iniciada. ') + passos[indice].texto);
+        intervalo = window.setInterval(tick, 1000);
+      }
+
+      btn.addEventListener('click', function () {
+        iniciarContagem(false);
+      });
+
+      // Apoio de teclado: tecla Espaço fora de botões/links também inicia (quando disponível).
+      document.addEventListener('keydown', function (e) {
+        var tag = (e.target.tagName || '').toLowerCase();
+        var emControle = tag === 'button' || tag === 'a' || tag === 'input' || tag === 'select' || tag === 'textarea';
+        if (emControle) return;
+        if ((e.key === ' ' || e.key === 'Enter') && !emAndamento && !cartao.classList.contains('hidden')) {
+          e.preventDefault();
+          iniciarContagem(false);
+        }
+      });
+
+      renderizarPasso();
+    })();
+  </script>
+</body>
+</html>

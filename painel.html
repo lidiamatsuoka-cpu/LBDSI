@@ -1,0 +1,466 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel — Primeiro Passo</title>
+  <meta name="description" content="Painel do adulto para acompanhar atividades e abrir o modo criança.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/flyonui@2.4.1/flyonui.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Manrope', 'system-ui', 'sans-serif'] },
+          colors: {
+            areia: '#F6F4EF',
+            papel: '#FFFFFF',
+            tinta: '#1F2933',
+            suave: '#52606D',
+            borda: '#D9D4C8',
+            marca: '#1D4ED8',
+            marcaEscura: '#1E3A8A',
+            marcaClara: '#DBEAFE',
+            concluido: '#EFF6FF',
+            perigo: '#9B2C2C',
+            perigoFundo: '#FDECEC'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root { --cor-foco: #0B57D0; }
+    body { font-family: 'Manrope', system-ui, sans-serif; background: #F6F4EF; color: #1F2933; }
+    .skip-link { position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden; }
+    .skip-link:focus { position:fixed; left:16px; top:16px; width:auto; height:auto; padding:12px 16px; background:#1D4ED8; color:#fff; border-radius:10px; z-index:1000; outline:3px solid #0B57D0; outline-offset:3px; }
+    :focus-visible { outline: 3px solid var(--cor-foco); outline-offset: 3px; }
+    .card-suave { background:#fff; border:1px solid #D9D4C8; border-radius:16px; box-shadow:0 1px 2px rgba(31,41,51,.06), 0 8px 24px rgba(31,41,51,.06); }
+    .btn-marca { background:#1D4ED8; color:#fff; border:1px solid #1D4ED8; border-radius:10px; min-height:48px; padding:12px 24px; font-weight:700; transition:background-color 150ms ease; }
+    .btn-marca:hover { background:#1E3A8A; }
+    .btn-secundario { background:#fff; color:#1D4ED8; border:1px solid #D9D4C8; border-radius:10px; min-height:44px; padding:10px 16px; font-weight:600; transition:background-color 150ms ease, border-color 150ms ease; }
+    .btn-secundario:hover { background:#F6F4EF; border-color:#bfc7d6; }
+    .btn-perigo { background:#fff; color:#9B2C2C; border:1px solid #D9D4C8; border-radius:10px; min-height:44px; padding:10px 16px; font-weight:600; }
+    .btn-perigo:hover { background:#FDECEC; border-color:#e7bcbc; }
+    .btn-perigo-forte { background:#9B2C2C; color:#fff; border:1px solid #9B2C2C; border-radius:10px; min-height:44px; padding:10px 16px; font-weight:700; }
+    .btn-perigo-forte:hover { background:#7f1d1d; }
+    .input-base { width:100%; min-height:48px; padding:10px 14px; border:1px solid #D9D4C8; border-radius:8px; background:#fff; color:#1F2933; font-size:1rem; }
+    .input-base::placeholder { color:#7b8794; }
+    .etiqueta-campo { display:block; font-weight:600; margin-bottom:6px; color:#1F2933; font-size:0.95rem; }
+    .ajuda { font-size:0.875rem; color:#52606D; margin-top:6px; }
+    .status-pill { display:inline-flex; align-items:center; padding:6px 12px; border-radius:999px; font-size:0.8125rem; font-weight:700; }
+    .status-pendente { background:#EFEBE2; color:#52606D; }
+    .status-concluida { background:#EFF6FF; color:#1E40AF; }
+    .icone-atividade { width:48px; height:48px; border-radius:12px; background:#DBEAFE; display:flex; align-items:center; justify-content:center; font-size:1.5rem; flex:0 0 48px; }
+    .marca-simbolo { width:40px; height:40px; border-radius:12px; background:#1D4ED8; color:#fff; display:inline-flex; align-items:center; justify-content:center; }
+    .nav-link { color:#52606D; font-weight:600; padding:10px 8px; border-radius:8px; text-decoration:none; }
+    .nav-link:hover { color:#1F2933; background:#F6F4EF; }
+    .nav-link[aria-current="page"] { color:#1D4ED8; background:#EFF6FF; }
+    .confirmacao { background:#FDECEC; border:1px solid #e7bcbc; border-radius:12px; padding:16px; margin-top:16px; }
+    .confirmacao[hidden] { display:none !important; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(1px,1px,1px,1px); white-space:nowrap; border:0; }
+    @media (prefers-reduced-motion: reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
+  </style>
+</head>
+<body class="min-h-screen">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="bg-white border-b border-borda">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between min-h-[72px] gap-4 py-3 flex-wrap">
+        <a href="painel.html" class="flex items-center gap-3 no-underline" aria-label="Primeiro Passo - painel">
+          <span class="marca-simbolo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7 7.5H17M7 12H14M7 16.5H11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M6 3.75H18C19.2426 3.75 20.25 4.75736 20.25 6V18C20.25 19.2426 19.2426 20.25 18 20.25H6C4.75736 20.25 3.75 19.2426 3.75 18V6C3.75 4.75736 4.75736 3.75 6 3.75Z" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </span>
+          <div>
+            <span class="block text-lg font-extrabold text-tinta leading-tight">Primeiro Passo</span>
+            <span class="block text-xs text-suave leading-tight">Painel do adulto</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-3 sm:gap-4 ml-auto">
+          <div class="text-right">
+            <p class="text-sm font-semibold text-tinta">Ana</p>
+            <p class="text-xs text-suave">Responsável</p>
+          </div>
+          <button type="button" class="btn-secundario" id="btn-sair" aria-label="Sair da conta">Sair</button>
+        </div>
+      </div>
+
+      <nav aria-label="Navegação do painel" class="flex gap-1 pb-3 -mt-1 overflow-x-auto">
+        <a class="nav-link whitespace-nowrap" href="painel.html" aria-current="page">Painel</a>
+        <a class="nav-link whitespace-nowrap" href="abertura.html#como-funciona">Como funciona</a>
+        <a class="nav-link whitespace-nowrap" href="abertura.html">Página de abertura</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+    <div id="mensagem-painel" class="hidden mb-6 p-4 rounded-xl border" role="status" aria-live="polite"></div>
+
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-8">
+      <div>
+        <p class="text-sm font-semibold text-marca mb-2">Rotina de hoje</p>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-tinta">Olá, Ana.</h1>
+        <p class="mt-2 text-suave text-lg max-w-2xl">Acompanhe a rotina e abra o modo criança quando for a hora de começar.</p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+        <a href="#" class="btn-marca inline-flex items-center justify-center no-underline" id="btn-modo-crianca">Modo criança</a>
+        <a href="#" class="btn-secundario inline-flex items-center justify-center no-underline" id="btn-nova-atividade">Nova atividade</a>
+      </div>
+    </div>
+
+    <!-- Progresso -->
+    <section class="card-suave p-5 sm:p-6 mb-8" aria-labelledby="titulo-progresso">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+        <div>
+          <h2 id="titulo-progresso" class="text-lg font-bold text-tinta">Progresso</h2>
+          <p class="text-suave mt-1" id="texto-progresso"><span class="font-semibold text-tinta" id="contagem-progresso">2 de 4</span> atividades concluídas</p>
+        </div>
+        <p class="text-sm text-suave bg-areia border border-borda rounded-lg px-3 py-2">Estado salvo na conta (exemplo fictício).</p>
+      </div>
+      <div class="w-full bg-[#EFEBE2] rounded-full h-3" role="progressbar" aria-label="Atividades concluídas" aria-valuemin="0" aria-valuemax="4" aria-valuenow="2" id="barra-progresso">
+        <div class="bg-marca h-3 rounded-full transition-all" id="barra-preenchimento" style="width: 50%"></div>
+      </div>
+    </section>
+
+    <!-- Filtros (campos com rótulos) -->
+    <section class="card-suave p-5 sm:p-6 mb-6" aria-labelledby="titulo-filtros">
+      <h2 id="titulo-filtros" class="text-lg font-bold text-tinta mb-4">Encontrar atividade</h2>
+      <form class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" action="#" method="get" role="search" aria-label="Filtrar atividades">
+        <div>
+          <label class="etiqueta-campo" for="busca">Buscar atividade</label>
+          <input class="input-base" type="search" id="busca" name="busca" placeholder="Ex.: escovar os dentes" autocomplete="off">
+          <p class="ajuda">Digite parte do nome da atividade.</p>
+        </div>
+        <div>
+          <label class="etiqueta-campo" for="filtro-status">Status</label>
+          <select class="input-base" id="filtro-status" name="status">
+            <option value="todas" selected>Todas as atividades</option>
+            <option value="pendente">Somente pendentes</option>
+            <option value="concluida">Somente concluídas</option>
+          </select>
+        </div>
+        <div>
+          <label class="etiqueta-campo" for="ordenacao">Ordenar por</label>
+          <select class="input-base" id="ordenacao" name="ordenacao">
+            <option value="ordem" selected>Ordem da rotina</option>
+            <option value="titulo">Nome da atividade</option>
+          </select>
+        </div>
+      </form>
+    </section>
+
+    <!-- Lista de atividades -->
+    <section aria-labelledby="titulo-atividades">
+      <div class="flex items-center justify-between gap-4 mb-4">
+        <h2 id="titulo-atividades" class="text-2xl font-extrabold text-tinta">Suas atividades</h2>
+        <p class="text-sm text-suave" id="contador-lista">4 atividades</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5" id="lista-atividades">
+        <!-- Card 1 -->
+        <article class="card-suave p-5 atividade-card" data-titulo="Escovar os dentes" data-status="pendente" data-ordem="1">
+          <div class="flex items-start gap-4">
+            <div class="icone-atividade" aria-hidden="true">🪥</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="text-xl font-bold text-tinta leading-tight">Escovar os dentes</h3>
+                  <p class="text-sm text-suave mt-1">3 micro-passos</p>
+                </div>
+                <span class="status-pill status-pendente" data-status-pill>Pendente</span>
+              </div>
+              <p class="mt-4 text-sm text-suave">Próximo passo: colocar a pasta na escova.</p>
+              <div class="mt-5 flex flex-wrap gap-2" aria-label="Ações da atividade Escovar os dentes">
+                <button type="button" class="btn-secundario btn-concluir" data-action="toggle">Concluir</button>
+                <button type="button" class="btn-secundario" data-action="editar">Editar</button>
+                <button type="button" class="btn-perigo" data-action="excluir" aria-expanded="false" aria-controls="confirma-1">Excluir</button>
+              </div>
+              <div class="confirmacao" id="confirma-1" hidden>
+                <p class="font-bold text-tinta">Excluir "Escovar os dentes"?</p>
+                <p class="text-sm text-suave mt-2">Os micro-passos também serão removidos. Esta ação não pode ser desfeita.</p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <button type="button" class="btn-secundario" data-action="cancelar-excluir">Cancelar</button>
+                  <button type="button" class="btn-perigo-forte" data-action="confirmar-excluir">Excluir definitivamente</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card-suave p-5 atividade-card" data-titulo="Arrumar a cama" data-status="concluida" data-ordem="2">
+          <div class="flex items-start gap-4">
+            <div class="icone-atividade" aria-hidden="true">🛏️</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="text-xl font-bold text-tinta leading-tight">Arrumar a cama</h3>
+                  <p class="text-sm text-suave mt-1">2 micro-passos</p>
+                </div>
+                <span class="status-pill status-concluida" data-status-pill>Concluída</span>
+              </div>
+              <p class="mt-4 text-sm text-suave">Atividade concluída. Você pode reabrir se precisar.</p>
+              <div class="mt-5 flex flex-wrap gap-2" aria-label="Ações da atividade Arrumar a cama">
+                <button type="button" class="btn-secundario btn-concluir" data-action="toggle">Reabrir</button>
+                <button type="button" class="btn-secundario" data-action="editar">Editar</button>
+                <button type="button" class="btn-perigo" data-action="excluir" aria-expanded="false" aria-controls="confirma-2">Excluir</button>
+              </div>
+              <div class="confirmacao" id="confirma-2" hidden>
+                <p class="font-bold text-tinta">Excluir "Arrumar a cama"?</p>
+                <p class="text-sm text-suave mt-2">Os micro-passos também serão removidos. Esta ação não pode ser desfeita.</p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <button type="button" class="btn-secundario" data-action="cancelar-excluir">Cancelar</button>
+                  <button type="button" class="btn-perigo-forte" data-action="confirmar-excluir">Excluir definitivamente</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card-suave p-5 atividade-card" data-titulo="Organizar a mochila" data-status="pendente" data-ordem="3">
+          <div class="flex items-start gap-4">
+            <div class="icone-atividade" aria-hidden="true">🎒</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="text-xl font-bold text-tinta leading-tight">Organizar a mochila</h3>
+                  <p class="text-sm text-suave mt-1">4 micro-passos</p>
+                </div>
+                <span class="status-pill status-pendente" data-status-pill>Pendente</span>
+              </div>
+              <p class="mt-4 text-sm text-suave">Próximo passo: separar o caderno da aula.</p>
+              <div class="mt-5 flex flex-wrap gap-2" aria-label="Ações da atividade Organizar a mochila">
+                <button type="button" class="btn-secundario btn-concluir" data-action="toggle">Concluir</button>
+                <button type="button" class="btn-secundario" data-action="editar">Editar</button>
+                <button type="button" class="btn-perigo" data-action="excluir" aria-expanded="false" aria-controls="confirma-3">Excluir</button>
+              </div>
+              <div class="confirmacao" id="confirma-3" hidden>
+                <p class="font-bold text-tinta">Excluir "Organizar a mochila"?</p>
+                <p class="text-sm text-suave mt-2">Os micro-passos também serão removidos. Esta ação não pode ser desfeita.</p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <button type="button" class="btn-secundario" data-action="cancelar-excluir">Cancelar</button>
+                  <button type="button" class="btn-perigo-forte" data-action="confirmar-excluir">Excluir definitivamente</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="card-suave p-5 atividade-card" data-titulo="Tomar banho" data-status="concluida" data-ordem="4">
+          <div class="flex items-start gap-4">
+            <div class="icone-atividade" aria-hidden="true">🛁</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="text-xl font-bold text-tinta leading-tight">Tomar banho</h3>
+                  <p class="text-sm text-suave mt-1">2 micro-passos</p>
+                </div>
+                <span class="status-pill status-concluida" data-status-pill>Concluída</span>
+              </div>
+              <p class="mt-4 text-sm text-suave">Atividade concluída. Você pode reabrir se precisar.</p>
+              <div class="mt-5 flex flex-wrap gap-2" aria-label="Ações da atividade Tomar banho">
+                <button type="button" class="btn-secundario btn-concluir" data-action="toggle">Reabrir</button>
+                <button type="button" class="btn-secundario" data-action="editar">Editar</button>
+                <button type="button" class="btn-perigo" data-action="excluir" aria-expanded="false" aria-controls="confirma-4">Excluir</button>
+              </div>
+              <div class="confirmacao" id="confirma-4" hidden>
+                <p class="font-bold text-tinta">Excluir "Tomar banho"?</p>
+                <p class="text-sm text-suave mt-2">Os micro-passos também serão removidos. Esta ação não pode ser desfeita.</p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <button type="button" class="btn-secundario" data-action="cancelar-excluir">Cancelar</button>
+                  <button type="button" class="btn-perigo-forte" data-action="confirmar-excluir">Excluir definitivamente</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div id="estado-vazio" class="hidden card-suave p-8 text-center mt-5">
+        <h3 class="text-xl font-bold text-tinta">Nenhuma atividade encontrada.</h3>
+        <p class="mt-2 text-suave">Tente outro termo ou limpe os filtros para ver todas as atividades.</p>
+        <button type="button" class="btn-secundario mt-5" id="btn-limpar-filtros">Limpar filtros</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-borda bg-white mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <p class="text-sm text-suave">Primeiro Passo · Protótipo visual do painel</p>
+      <p class="text-sm text-suave">Dados fictícios para demonstração.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/flyonui@2.4.1/flyonui.js"></script>
+  <script>
+    // Protótipo visual: interações locais para demonstração (sem persistência real).
+    (function () {
+      var busca = document.getElementById('busca');
+      var filtroStatus = document.getElementById('filtro-status');
+      var ordenacao = document.getElementById('ordenacao');
+      var lista = document.getElementById('lista-atividades');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.atividade-card'));
+      var vazio = document.getElementById('estado-vazio');
+      var contador = document.getElementById('contador-lista');
+      var msg = document.getElementById('mensagem-painel');
+      var btnLimpar = document.getElementById('btn-limpar-filtros');
+
+      function mostrarMensagem(texto, tipo) {
+        msg.className = 'mb-6 p-4 rounded-xl border';
+        if (tipo === 'erro') {
+          msg.classList.add('bg-[#FDECEC]', 'border-[#f2caca]', 'text-[#9B2C2C]');
+          msg.setAttribute('role', 'alert');
+        } else {
+          msg.classList.add('bg-[#EFF6FF]', 'border-[#cfe0fb]', 'text-[#1E3A8A]');
+          msg.setAttribute('role', 'status');
+        }
+        msg.textContent = texto;
+      }
+
+      function atualizarProgresso() {
+        var total = cards.filter(function (c) { return !c.dataset.removido; }).length;
+        var concluidas = cards.filter(function (c) { return !c.dataset.removido && c.dataset.status === 'concluida'; }).length;
+        document.getElementById('contagem-progresso').textContent = concluidas + ' de ' + total;
+        var barra = document.getElementById('barra-progresso');
+        var preenchimento = document.getElementById('barra-preenchimento');
+        barra.setAttribute('aria-valuemax', String(total));
+        barra.setAttribute('aria-valuenow', String(concluidas));
+        preenchimento.style.width = total === 0 ? '0%' : ((concluidas / total) * 100) + '%';
+        contador.textContent = total + (total === 1 ? ' atividade' : ' atividades');
+      }
+
+      function aplicarFiltros() {
+        var termo = (busca.value || '').toLowerCase().trim();
+        var status = filtroStatus.value;
+        var visiveis = [];
+
+        cards.forEach(function (card) {
+          if (card.dataset.removido) { card.hidden = true; return; }
+          var titulo = (card.dataset.titulo || '').toLowerCase();
+          var okBusca = !termo || titulo.indexOf(termo) !== -1;
+          var okStatus = status === 'todas' || card.dataset.status === status;
+          var mostrar = okBusca && okStatus;
+          card.hidden = !mostrar;
+          if (mostrar) visiveis.push(card);
+        });
+
+        visiveis.sort(function (a, b) {
+          if (ordenacao.value === 'titulo') return a.dataset.titulo.localeCompare(b.dataset.titulo, 'pt-BR');
+          return Number(a.dataset.ordem) - Number(b.dataset.ordem);
+        });
+        visiveis.forEach(function (card) { lista.appendChild(card); });
+
+        vazio.classList.toggle('hidden', visiveis.length !== 0);
+        contador.textContent = visiveis.length + (visiveis.length === 1 ? ' atividade' : ' atividades');
+      }
+
+      function setStatus(card, novoStatus) {
+        card.dataset.status = novoStatus;
+        var pill = card.querySelector('[data-status-pill]');
+        var botao = card.querySelector('[data-action="toggle"]');
+        var descricao = card.querySelector('.mt-4.text-sm.text-suave');
+        if (novoStatus === 'concluida') {
+          pill.textContent = 'Concluída';
+          pill.className = 'status-pill status-concluida';
+          botao.textContent = 'Reabrir';
+          descricao.textContent = 'Atividade concluída. Você pode reabrir se precisar.';
+        } else {
+          pill.textContent = 'Pendente';
+          pill.className = 'status-pill status-pendente';
+          botao.textContent = 'Concluir';
+          descricao.textContent = 'Próximo passo pronto para começar.';
+        }
+        atualizarProgresso();
+        aplicarFiltros();
+      }
+
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('button');
+        if (!btn) return;
+        var action = btn.getAttribute('data-action');
+        var card = btn.closest('.atividade-card');
+
+        if (btn.id === 'btn-sair') {
+          mostrarMensagem('Protótipo visual: saída simulada. No sistema real, a sessão seria encerrada com segurança.', 'sucesso');
+          return;
+        }
+        if (btn.id === 'btn-limpar-filtros') {
+          busca.value = '';
+          filtroStatus.value = 'todas';
+          ordenacao.value = 'ordem';
+          aplicarFiltros();
+          busca.focus();
+          return;
+        }
+        if (!card) return;
+
+        if (action === 'toggle') {
+          var novo = card.dataset.status === 'concluida' ? 'pendente' : 'concluida';
+          setStatus(card, novo);
+          mostrarMensagem(novo === 'concluida' ? 'Atividade marcada como concluída.' : 'Atividade reaberta.', 'sucesso');
+        }
+        if (action === 'editar') {
+          mostrarMensagem('Protótipo visual: o formulário de edição seria aberto para "' + card.dataset.titulo + '".', 'sucesso');
+        }
+        if (action === 'excluir') {
+          // Fecha outras confirmações
+          cards.forEach(function (c) {
+            var conf = c.querySelector('.confirmacao');
+            var b = c.querySelector('[data-action="excluir"]');
+            if (conf && c !== card) { conf.hidden = true; if (b) b.setAttribute('aria-expanded', 'false'); }
+          });
+          var confirmacao = card.querySelector('.confirmacao');
+          var abrir = confirmacao.hidden;
+          confirmacao.hidden = !abrir;
+          btn.setAttribute('aria-expanded', String(abrir));
+          if (abrir) {
+            var cancelar = confirmacao.querySelector('[data-action="cancelar-excluir"]');
+            if (cancelar) cancelar.focus();
+          }
+        }
+        if (action === 'cancelar-excluir') {
+          var conf2 = card.querySelector('.confirmacao');
+          var btnExcluir = card.querySelector('[data-action="excluir"]');
+          conf2.hidden = true;
+          if (btnExcluir) { btnExcluir.setAttribute('aria-expanded', 'false'); btnExcluir.focus(); }
+        }
+        if (action === 'confirmar-excluir') {
+          var titulo = card.dataset.titulo;
+          card.dataset.removido = '1';
+          card.hidden = true;
+          atualizarProgresso();
+          aplicarFiltros();
+          mostrarMensagem('Atividade excluída: "' + titulo + '".', 'sucesso');
+        }
+      });
+
+      [busca, filtroStatus, ordenacao].forEach(function (el) {
+        el.addEventListener('input', aplicarFiltros);
+        el.addEventListener('change', aplicarFiltros);
+      });
+
+      document.getElementById('btn-modo-crianca').addEventListener('click', function (e) {
+        e.preventDefault();
+        mostrarMensagem('Protótipo visual: o modo criança seria aberto com a próxima atividade pendente.', 'sucesso');
+      });
+      document.getElementById('btn-nova-atividade').addEventListener('click', function (e) {
+        e.preventDefault();
+        mostrarMensagem('Protótipo visual: o formulário de nova atividade seria aberto.', 'sucesso');
+      });
+
+      atualizarProgresso();
+      aplicarFiltros();
+    })();
+  </script>
+</body>
+</html>
