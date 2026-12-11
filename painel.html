@@ -449,6 +449,16 @@
         el.addEventListener('change', aplicarFiltros);
       });
 
+      // Facilita o uso do campo de busca: Esc limpa o filtro rapidamente pelo teclado.
+      busca.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          busca.value = '';
+          aplicarFiltros();
+          busca.focus();
+          e.preventDefault();
+        }
+      });
+
       document.getElementById('btn-modo-crianca').addEventListener('click', function (e) {
         e.preventDefault();
         mostrarMensagem('Protótipo visual: o modo criança seria aberto com a próxima atividade pendente.', 'sucesso');

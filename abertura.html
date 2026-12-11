@@ -382,12 +382,13 @@
             <h3 class="text-xl font-extrabold text-tinta">Entrar</h3>
             <p class="mt-2 text-suave">Use seu e-mail e senha para acessar o painel.</p>
 
-            <form class="mt-6" action="#" method="post" novalidate aria-describedby="aviso-demo">
+            <form id="nome-do-form" name="nome-do-form" class="mt-6" action="#" method="post" novalidate aria-describedby="aviso-demo">
               <div class="space-y-5">
                 <div>
                   <label class="etiqueta" for="email">E-mail <span class="text-[#9B2C2C]" aria-hidden="true">*</span><span class="sr-only">(obrigatório)</span></label>
-                  <input class="input-base" id="email" name="email" type="email" autocomplete="username" maxlength="190" placeholder="nome@exemplo.com" value="ana.responsavel@exemplo.com" required aria-required="true">
-                  <p class="ajuda">Exemplo fictício: ana.responsavel@exemplo.com</p>
+                  <input class="input-base" id="email" name="email" type="email" autocomplete="username" maxlength="190" placeholder="nome@exemplo.com" value="ana.responsavel@exemplo.com" required aria-required="true" aria-describedby="ajuda-email erro-email">
+                  <p class="ajuda" id="ajuda-email">Exemplo fictício: ana.responsavel@exemplo.com</p>
+                  <p class="text-sm mt-2 hidden" id="erro-email" style="color:#9B2C2C;"></p>
                 </div>
 
                 <div>
@@ -395,7 +396,8 @@
                     <label class="etiqueta mb-0" for="senha">Senha <span class="text-[#9B2C2C]" aria-hidden="true">*</span><span class="sr-only">(obrigatório)</span></label>
                     <span class="text-sm text-suave" id="dica-senha">mínimo de 8 caracteres</span>
                   </div>
-                  <input class="input-base" id="senha" name="senha" type="password" autocomplete="current-password" placeholder="Digite sua senha" value="rotina123" required aria-required="true" aria-describedby="dica-senha">
+                  <input class="input-base" id="senha" name="senha" type="password" autocomplete="current-password" placeholder="Digite sua senha" value="rotina123" required aria-required="true" aria-describedby="dica-senha erro-senha">
+                  <p class="text-sm mt-2 hidden" id="erro-senha" style="color:#9B2C2C;"></p>
                 </div>
 
                 <div class="flex items-start gap-3">
@@ -408,7 +410,7 @@
 
                 <p id="aviso-demo" class="text-sm text-suave">Campos com <span class="text-[#9B2C2C]">*</span> são obrigatórios.</p>
 
-                <button type="button" class="btn-marca w-full" id="btn-entrar">
+                <button type="submit" class="btn-marca w-full" id="btn-entrar">
                   Entrar
                 </button>
 
@@ -459,11 +461,14 @@
   <script>
     // Comportamento apenas de demonstração do protótipo (sem envio real).
     (function () {
+      var form = document.getElementById('nome-do-form');
       var btn = document.getElementById('btn-entrar');
       var msg = document.getElementById('mensagem-demo');
       var email = document.getElementById('email');
       var senha = document.getElementById('senha');
-      if (!btn || !msg) return;
+      var erroEmail = document.getElementById('erro-email');
+      var erroSenha = document.getElementById('erro-senha');
+      if (!form || !btn || !msg) return;
 
       function mostrar(texto, tipo) {
         msg.className = 'mt-5 p-4 rounded-xl border';
@@ -479,34 +484,77 @@
         msg.textContent = texto;
       }
 
-      btn.addEventListener('click', function () {
-        var emailVal = (email.value || '').trim();
-        var senhaVal = (senha.value || '').trim();
+      function limparMensagem() {
+        msg.textContent = '';
+        msg.className = 'hidden mt-5 p-4 rounded-xl border';
+      }
 
-        if (!emailVal || !senhaVal) {
-          mostrar('Informe seu e-mail e sua senha para continuar.', 'erro');
-          if (!emailVal) { email.focus(); } else { senha.focus(); }
-          return;
+      function mostrarErroCampo(campo, elErro, texto) {
+        if (elErro) {
+          elErro.textContent = texto;
+          elErro.classList.toggle('hidden', !texto);
         }
-        if (emailVal.indexOf('@') === -1) {
-          mostrar('Digite um e-mail válido, como nome@exemplo.com.', 'erro');
-          email.focus();
+        if (campo) {
+          if (texto) {
+            campo.setAttribute('aria-invalid', 'true');
+            campo.style.borderColor = '#9B2C2C';
+          } else {
+            campo.removeAttribute('aria-invalid');
+            campo.style.borderColor = '';
+          }
+        }
+      }
+
+      function validarEmail() {
+        var valor = (email.value || '').trim();
+        if (!valor) return 'Informe seu e-mail.';
+        if (valor.indexOf('@') === -1 || valor.indexOf('.') === -1) return 'Digite um e-mail válido, como nome@exemplo.com.';
+        return '';
+      }
+
+      function validarSenha() {
+        var valor = (senha.value || '').trim();
+        if (!valor) return 'Informe sua senha.';
+        if (valor.length < 8) return 'A senha deve ter pelo menos 8 caracteres.';
+        return '';
+      }
+
+      // blur: valida ao sair do campo
+      email.addEventListener('blur', function () {
+        mostrarErroCampo(email, erroEmail, validarEmail());
+      });
+      senha.addEventListener('blur', function () {
+        mostrarErroCampo(senha, erroSenha, validarSenha());
+      });
+
+      // input: feedback imediato ao corrigir
+      email.addEventListener('input', function () {
+        var erro = validarEmail();
+        if (!erro) { mostrarErroCampo(email, erroEmail, ''); limparMensagem(); }
+      });
+      senha.addEventListener('input', function () {
+        var erro = validarSenha();
+        if (!erro) { mostrarErroCampo(senha, erroSenha, ''); limparMensagem(); }
+      });
+
+      // submit: valida tudo antes de "enviar"
+      form.addEventListener('submit', function (e) {
+        e.preventDefault(); // protótipo: impede envio real
+        var msgEmail = validarEmail();
+        var msgSenha = validarSenha();
+        mostrarErroCampo(email, erroEmail, msgEmail);
+        mostrarErroCampo(senha, erroSenha, msgSenha);
+
+        if (msgEmail || msgSenha) {
+          mostrar(msgEmail || msgSenha, 'erro');
+          (msgEmail ? email : senha).focus();
           return;
         }
 
         mostrar('Protótipo visual: acesso simulado com sucesso. No sistema real, você seria levado ao painel.', 'sucesso');
       });
-
-      // Permite enviar pelo Enter nos campos para demonstração.
-      [email, senha].forEach(function (campo) {
-        campo.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            btn.click();
-          }
-        });
-      });
     })();
   </script>
 </body>
 </html>
+
