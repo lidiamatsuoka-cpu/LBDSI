@@ -1,8 +1,6 @@
-# Credenciais locais e arquivos gerados
-includes/config.php
-.env
+﻿/includes/config.php
+/vendor/
+/node_modules/
 *.log
-
-# Sistema operacional
 .DS_Store
 Thumbs.db

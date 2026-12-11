@@ -1,4 +1,4 @@
-# DESIGN.md — Sistema visual e desenho de interface
+﻿# DESIGN.md — Sistema visual e desenho de interface
 
 Documento de design do MVP **Primeiro Passo**. Ele traduz as telas de `NAVEGACAO.md` em uma proposta visual simples, sóbria e adequada a celular e computador.
 
@@ -25,6 +25,21 @@ Documento de design do MVP **Primeiro Passo**. Ele traduz as telas de `NAVEGACAO
 3. O timer é a informação mais destacada do modo criança, mas não compete com o texto do passo.
 4. Nenhuma informação depende de áudio, cor isolada ou animação.
 5. A mesma interface funciona no celular do adulto e no tablet da criança.
+
+### 1.3 Páginas públicas e protegidas
+
+O sistema tem **controle de acesso** por e-mail e senha (sessão PHP + MySQL).
+
+- **Públicas (sem login):** `login.php`, `index.php` (redirecionador), `quem-somos.php`, `como-chegar.php`.
+- **Protegidas (exigem login):** `painel.php`, `atividade_form.php`, `modo_crianca.php` e qualquer ação em `acoes/` que altere dados.
+
+Regras de navegação:
+- `index.php`: se logado, redireciona para `painel.php`; se não, redireciona para `login.php`.
+- Páginas protegidas sem sessão redirecionam para `login.php` com mensagem clara.
+- Login bem-sucedido leva ao `painel.php` (página recebida após o login).
+- Logout é POST com CSRF, encerra a sessão e volta para `login.php`.
+
+As páginas públicas **Quem somos** e **Como chegar** usam o mesmo cabeçalho/rodapé simples do sistema, com link para entrar. Elas não exibem dados da conta.
 
 ---
 
@@ -82,12 +97,12 @@ A lista de ícones é fixa. O emoji é armazenado no campo `icone` e sempre acom
 | Emoji | Rótulo | Uso |
 |---|---|---|
 | 📚 | Estudo | Atividade de estudo |
-| 🦷 | Escovar os dentes | Higiene |
-| 🚿 | Banho | Higiene |
+| 🪥 | Escovar os dentes | Higiene |
+| 🛁 | Banho | Higiene |
 | 🍽️ | Refeição | Alimentação |
 | 🎒 | Mochila | Organização |
-| 🧩 | Tarefa | Tarefa genérica |
-| 🛏️ | Dormir | Rotina noturna |
+| 🧹 | Tarefa | Tarefa genérica |
+| 😴 | Dormir | Rotina noturna |
 
 Regras:
 
@@ -260,8 +275,10 @@ Regras:
 ### 5.1 Cabeçalho
 
 - Fundo branco, borda inferior de 1 px, sem sombra.
-- Marca à esquerda; nome/papel e **Sair** à direita.
-- No celular, o cabeçalho quebra em duas linhas: marca na primeira; usuário e Sair na segunda.
+- Marca à esquerda; navegação/ações à direita.
+- **Páginas públicas (login/quem-somos/como-chegar):** mostrar links públicos (Entrar, Quem somos, Como chegar). Não mostrar nome de usuário.
+- **Páginas protegidas (painel/atividade):** mostrar nome/papel do usuário e botão **Sair**.
+- No celular, o cabeçalho quebra em linhas: marca na primeira; navegação/usuário na segunda.
 - O botão **Sair** é um POST com CSRF; nunca um link GET.
 - No modo criança não existe o botão **Sair** (logout). Existe apenas **Sair do modo criança** no rodapé da tela.
 - Altura dos controles: pelo menos 44 px.
@@ -404,10 +421,20 @@ Regras:
 - Marca no topo do cartão.
 - Frase curta: "Organize a rotina em pequenos passos."
 - Campos de e-mail e senha com rótulos visíveis.
-- Erro genérico acima do formulário.
+- Erro genérico acima do formulário (não informar se o e-mail existe).
 - Botão "Entrar" com largura total.
+- Link discreto para páginas públicas ("Quem somos", "Como chegar") no cabeçalho/rodapé.
 - Sem "esqueci minha senha", sem cadastro e sem login social.
 - Sem imagens e sem áudio.
+
+### 5.11 Páginas públicas (Quem somos / Como chegar)
+
+- Mesma identidade visual do sistema (cabeçalho, tipografia, cores, rodapé).
+- Conteúdo em cartão simples, sem funções de rotina.
+- "Quem somos": texto curto explicando o propósito do Primeiro Passo.
+- "Como chegar": endereço/contato/horário (dados fictícios no protótipo/local) com rótulos claros.
+- Sempre com link para `login.php` e navegação por teclado/foco visível.
+- Não exigem autenticação.
 
 ---
 
@@ -468,7 +495,7 @@ No computador, o mesmo cartão fica centralizado na página, sem mudar a ordem d
 │                              │
 │ Suas atividades              │
 │ ┌──────────────────────────┐ │
-│ │ 📚 Escovar os dentes     │ │
+│ │ 🪥 Escovar os dentes     │ │
 │ │ 3 micro-passos  Pendente │ │
 │ │ [Concluir] [Editar]      │ │
 │ │ [Excluir]                │ │
@@ -479,21 +506,21 @@ No computador, o mesmo cartão fica centralizado na página, sem mudar a ordem d
 ### 6.4 Painel no computador
 
 ```text
-┌────────────────────────────────────────────────────────────┐
+┌──────────────────────────────────────────────────────────────────────┐
 │ Primeiro Passo                            Ana · Sair       │
-├────────────────────────────────────────────────────────────┤
+├──────────────────────────────────────────────────────────────────────┤
 │ 2 de 4 concluídas                                          │
-│ [████████░░░░░░░░]                                         │
+│ [████████░░░░░░░]                                         │
 │ [ Modo criança ]  [ Nova atividade ]                        │
 │                                                            │
 │ Suas atividades                                            │
-│ ┌─────────────────────────┐  ┌─────────────────────────┐   │
-│ │ 📚 Escovar os dentes    │  │ 🚿 Banho                │   │
+│ ┌────────────────────────────┐  ┌────────────────────────────┐   │
+│ │ 🪥 Escovar os dentes    │  │ 🛁 Banho                │   │
 │ │ 3 micro-passos          │  │ 2 micro-passos          │   │
 │ │ Pendente                │  │ Concluída               │   │
 │ │ [Concluir] [Editar]     │  │ [Reabrir] [Editar]      │   │
-│ └─────────────────────────┘  └─────────────────────────┘   │
-└────────────────────────────────────────────────────────────┘
+│ └────────────────────────────┘  └────────────────────────────┘   │
+└──────────────────────────────────────────────────────────────────────┘
 ```
 
 ### 6.5 Formulário no celular
@@ -510,7 +537,7 @@ No computador, o mesmo cartão fica centralizado na página, sem mudar a ordem d
 │ [0]                          │
 │                              │
 │ Micro-passos                 │
-│ ┌ Passo 1 ────────────────┐  │
+│ ┌ Passo 1 ───────────────┐  │
 │ │ Texto *                 │  │
 │ │ [_____________________] │  │
 │ │ Duração *               │  │
@@ -535,7 +562,7 @@ No computador, título, ícone e ordem ficam na mesma linha; cada micro-passo us
 │ [████████░░░░░░]             │
 │                              │
 │ ┌──────────────────────────┐ │
-│ │ 📚                       │ │
+│ │ 🪥                       │ │
 │ │ Escovar os dentes        │ │
 │ │ Passo 1 de 3             │ │
 │ │                          │ │
@@ -554,13 +581,28 @@ No computador, o cartão continua centralizado em até 720 px; o timer pode cheg
 ### 6.7 Confirmação de exclusão
 
 ```text
-┌──────────────────────────────────┐
+┌──────────────────────────────────────────┐
 │ Excluir "Escovar os dentes"?     │
 │ Os micro-passos também serão     │
 │ removidos. Esta ação não pode    │
 │ ser desfeita.                    │
 │ [ Cancelar ] [ Excluir ]         │
-└──────────────────────────────────┘
+└──────────────────────────────────────────┘
+```
+
+### 6.8 Página pública (Quem somos / Como chegar)
+
+```text
+┌──────────────────────────────┐
+│ Primeiro Passo     Entrar    │
+│ Quem somos | Como chegar     │
+├──────────────────────────────┤
+│ [cartão de conteúdo]         │
+│ Título da página             │
+│ Texto/contato/endereço       │
+│                              │
+│ [Ir para login] (opcional)   │
+└──────────────────────────────┘
 ```
 
 ---
@@ -588,7 +630,8 @@ Não há spinner, skeleton ou barra de carregamento customizada.
 
 ### 7.3 Estados especiais
 
-- **Sessão expirada:** mensagem "Sua sessão expirou. Recarregue a página e tente novamente." e retorno ao login ou painel.
+- **Sessão expirada:** mensagem "Sua sessão expirou. Faça login novamente." e retorno ao login.
+- **Acesso sem login:** ao abrir página protegida, redireciona para login com mensagem "Faça login para continuar."
 - **Atividade não encontrada:** título "Atividade não encontrada" e link "Voltar ao painel"; não mostrar detalhes técnicos.
 - **Todas concluídas:** "Tudo concluído." com ação de sair do modo criança.
 - **Sem atividades:** "Nenhuma atividade cadastrada." com orientação e ação adequada.
@@ -644,6 +687,8 @@ Sugestão de link "Pular para o conteúdo" no início do `body`, visível apenas
 | Título da tela de login | "Entrar" |
 | Ação principal do login | "Entrar" |
 | Erro de login | "E-mail ou senha inválidos." |
+| Sessão expirada | "Sua sessão expirou. Faça login novamente." |
+| Acesso protegido sem login | "Faça login para continuar." |
 | Painel vazio | "Nenhuma atividade cadastrada. Crie a primeira atividade para começar." |
 | Tudo concluído | "Tudo concluído." |
 | Erro de título | "Informe um título para a atividade." |
@@ -781,3 +826,6 @@ Antes de considerar uma tela pronta:
 - [ ] O modo criança não mostra criar, editar ou excluir.
 - [ ] O botão **Sair** (logout) não aparece no modo criança.
 - [ ] "Sair do modo criança" é a única saída explícita do modo criança.
+- [ ] Páginas protegidas redirecionam para login quando não há sessão.
+- [ ] Páginas públicas (login, quem-somos, como-chegar) abrem sem login.
+- [ ] Login com sucesso leva ao painel.
