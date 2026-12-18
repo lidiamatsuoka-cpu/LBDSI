@@ -22,8 +22,11 @@ CREATE TABLE usuarios (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   nome VARCHAR(120) NOT NULL,
   email VARCHAR(190) NOT NULL,
+  telefone VARCHAR(20) NULL DEFAULT NULL,
   senha_hash VARCHAR(255) NOT NULL,
   papel ENUM('pai', 'terapeuta') NOT NULL DEFAULT 'pai',
+  ativo TINYINT(1) NOT NULL DEFAULT 1,
+  primeiro_acesso TINYINT(1) NOT NULL DEFAULT 1,
   criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
   UNIQUE KEY uk_usuarios_email (email)
@@ -113,3 +116,4 @@ VALUES (
   '$2y$10$2.wGEIsL9FIgXIGpAqSkrelQJ5f2o00gi404aF7KEN2MH9B1C8sHG',
   'pai'
 );
+

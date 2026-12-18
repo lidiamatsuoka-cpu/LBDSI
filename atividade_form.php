@@ -61,10 +61,18 @@ $icones = icones_permitidos();
           <span class="marca__sub">Painel do adulto</span>
         </span>
       </a>
+            <nav class="nav-principal" aria-label="Navegação principal">
+        <a href="<?php echo e(url_base('/painel.php')); ?>">Painel</a>
+        <a href="<?php echo e(url_base('/usuarios.php')); ?>">Usuários</a>
+        <a href="<?php echo e(url_base('/criancas.php')); ?>">Crianças</a>
+        <a href="<?php echo e(url_base('/atividades.php')); ?>" aria-current="page">Atividades</a>
+        <a href="<?php echo e(url_base('/micro_passos.php')); ?>">Micro-passos</a>
+        <a href="<?php echo e(url_base('/registros_conclusao.php')); ?>">Registros</a>
+      </nav>
       <div class="usuario-area">
         <div>
           <span class="usuario-nome"><?php echo e($usuario['nome'] ?? 'Usuário'); ?></span>
-          <span class="usuario-papel">Acesso protegido</span>
+          <span class="usuario-papel"><?php echo (($usuario['papel'] ?? '') === 'terapeuta') ? 'Terapeuta' : 'Responsável'; ?></span>
         </div>
         <form action="<?php echo e(url_base('/acoes/logout.php')); ?>" method="post">
           <?php echo campo_csrf(); ?>
@@ -101,6 +109,7 @@ $icones = icones_permitidos();
               <?php echo campo_csrf(); ?>
               <input type="hidden" name="id" value="<?php echo e((string) ($atividade['id'] ?? 0)); ?>">
               <input type="hidden" name="crianca_id" value="<?php echo e((string) $criancaId); ?>">
+              <input type="hidden" name="redirect" value="<?php echo e(valor_get('redirect') !== '' ? valor_get('redirect') : 'painel'); ?>">
 
               <div class="campo">
                 <label for="titulo_atividade">Título da atividade <span class="obrigatorio">*</span></label>
@@ -157,7 +166,7 @@ $icones = icones_permitidos();
 
               <div style="display:flex; gap:12px; flex-wrap:wrap;">
                 <button type="submit" class="botao botao--primario">Salvar atividade</button>
-                <a class="botao botao--secundario" href="<?php echo e(url_base('/painel.php' . ($criancaId > 0 ? '?crianca_id=' . $criancaId : ''))); ?>">Cancelar</a>
+                <a class="botao botao--secundario" href="<?php echo e(url_base((valor_get('redirect') === 'crud' ? '/atividades.php' : ('/painel.php' . ($criancaId > 0 ? '?crianca_id=' . $criancaId : ''))))); ?>">Cancelar</a>
               </div>
             </form>
           <?php else: ?>
@@ -215,3 +224,5 @@ $icones = icones_permitidos();
   </script>
 </body>
 </html>
+
+

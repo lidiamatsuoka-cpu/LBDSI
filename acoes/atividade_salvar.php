@@ -136,3 +136,4 @@ try {
     definir_flash('erro', $mensagem);
     redirecionar($destinoErro);
 }
+

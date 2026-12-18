@@ -166,3 +166,141 @@ function icone_valido(string $icone): bool
     $icones = icones_permitidos();
     return array_key_exists($icone, $icones);
 }
+
+function buscar_usuarios(): array
+{
+    $sql = 'SELECT id, nome, email, telefone, papel, ativo, primeiro_acesso, criado_em
+            FROM usuarios
+            ORDER BY nome, id';
+    $stmt = conexao()->prepare($sql);
+    $stmt->execute();
+    $linhas = $stmt->fetchAll();
+    return is_array($linhas) ? $linhas : [];
+}
+
+function buscar_usuario_por_id(int $usuarioId): ?array
+{
+    $sql = 'SELECT id, nome, email, telefone, papel, ativo, primeiro_acesso, criado_em
+            FROM usuarios
+            WHERE id = ?
+            LIMIT 1';
+    $stmt = conexao()->prepare($sql);
+    $stmt->execute([$usuarioId]);
+    $linha = $stmt->fetch();
+    return $linha ?: null;
+}
+
+function buscar_usuario_por_email(string $email): ?array
+{
+    $sql = 'SELECT id, nome, email, telefone, papel, ativo, primeiro_acesso, criado_em
+            FROM usuarios
+            WHERE email = ?
+            LIMIT 1';
+    $stmt = conexao()->prepare($sql);
+    $stmt->execute([$email]);
+    $linha = $stmt->fetch();
+    return $linha ?: null;
+}
+
+function buscar_crianca_por_id(int $criancaId, int $usuarioId): ?array
+{
+    $sql = 'SELECT c.id, c.usuario_id, c.nome, c.criado_em, u.nome AS usuario_nome
+            FROM criancas c
+            INNER JOIN usuarios u ON u.id = c.usuario_id
+            WHERE c.id = ? AND c.usuario_id = ?
+            LIMIT 1';
+    $stmt = conexao()->prepare($sql);
+    $stmt->execute([$criancaId, $usuarioId]);
+    $linha = $stmt->fetch();
+    return $linha ?: null;
+}
+
+function buscar_atividades_usuario(int $usuarioId): array
+{
+    $sql = 'SELECT a.id, a.crianca_id, a.titulo, a.icone, a.ordem, a.concluida, a.passo_atual_id, a.criado_em,
+                   c.nome AS crianca_nome,
+                   COUNT(mp.id) AS total_passos
+            FROM atividades a
+            INNER JOIN criancas c ON c.id = a.crianca_id
+            LEFT JOIN micro_passos mp ON mp.atividade_id = a.id
+            WHERE c.usuario_id = ?
+            GROUP BY a.id, a.crianca_id, a.titulo, a.icone, a.ordem, a.concluida, a.passo_atual_id, a.criado_em, c.nome
+            ORDER BY c.nome, a.ordem, a.id';
+    $stmt = conexao()->prepare($sql);
+    $stmt->execute([$usuarioId]);
+    $linhas = $stmt->fetchAll();
+    return is_array($linhas) ? $linhas : [];
+}
+
+function buscar_atividade_por_id(int $atividadeId, int $usuarioId): ?array
+{
+    $sql = 'SELECT a.*, c.nome AS crianca_nome, c.usuario_id
+            FROM atividades a
+            INNER JOIN criancas c ON c.id = a.crianca_id
+            WHERE a.id = ? AND c.usuario_id = ?
+            LIMIT 1';
+    $stmt = conexao()->prepare($sql);
+    $stmt->execute([$atividadeId, $usuarioId]);
+    $linha = $stmt->fetch();
+    return $linha ?: null;
+}
+
+function buscar_micro_passos_usuario(int $usuarioId): array
+{
+    $sql = 'SELECT mp.id, mp.atividade_id, mp.ordem, mp.texto, mp.duracao_segundos, mp.concluido,
+                   a.titulo AS atividade_titulo, c.nome AS crianca_nome
+            FROM micro_passos mp
+            INNER JOIN atividades a ON a.id = mp.atividade_id
+            INNER JOIN criancas c ON c.id = a.crianca_id
+            WHERE c.usuario_id = ?
+            ORDER BY c.nome, a.ordem, a.id, mp.ordem, mp.id';
+    $stmt = conexao()->prepare($sql);
+    $stmt->execute([$usuarioId]);
+    $linhas = $stmt->fetchAll();
+    return is_array($linhas) ? $linhas : [];
+}
+
+function buscar_micro_passo_por_id(int $microPassoId, int $usuarioId): ?array
+{
+    $sql = 'SELECT mp.*, a.titulo AS atividade_titulo, c.nome AS crianca_nome, c.usuario_id
+            FROM micro_passos mp
+            INNER JOIN atividades a ON a.id = mp.atividade_id
+            INNER JOIN criancas c ON c.id = a.crianca_id
+            WHERE mp.id = ? AND c.usuario_id = ?
+            LIMIT 1';
+    $stmt = conexao()->prepare($sql);
+    $stmt->execute([$microPassoId, $usuarioId]);
+    $linha = $stmt->fetch();
+    return $linha ?: null;
+}
+
+function buscar_registros_conclusao_usuario(int $usuarioId): array
+{
+    $sql = 'SELECT r.id, r.atividade_id, r.usuario_id, r.concluida_em,
+                   a.titulo AS atividade_titulo, c.nome AS crianca_nome, u.nome AS usuario_nome
+            FROM registros_conclusao_atividade r
+            INNER JOIN atividades a ON a.id = r.atividade_id
+            INNER JOIN criancas c ON c.id = a.crianca_id
+            INNER JOIN usuarios u ON u.id = r.usuario_id
+            WHERE c.usuario_id = ?
+            ORDER BY r.concluida_em DESC, r.id DESC';
+    $stmt = conexao()->prepare($sql);
+    $stmt->execute([$usuarioId]);
+    $linhas = $stmt->fetchAll();
+    return is_array($linhas) ? $linhas : [];
+}
+
+function buscar_registro_conclusao_por_id(int $registroId, int $usuarioId): ?array
+{
+    $sql = 'SELECT r.*, a.titulo AS atividade_titulo, c.nome AS crianca_nome, c.usuario_id AS dono_id, u.nome AS usuario_nome
+            FROM registros_conclusao_atividade r
+            INNER JOIN atividades a ON a.id = r.atividade_id
+            INNER JOIN criancas c ON c.id = a.crianca_id
+            INNER JOIN usuarios u ON u.id = r.usuario_id
+            WHERE r.id = ? AND c.usuario_id = ?
+            LIMIT 1';
+    $stmt = conexao()->prepare($sql);
+    $stmt->execute([$registroId, $usuarioId]);
+    $linha = $stmt->fetch();
+    return $linha ?: null;
+}

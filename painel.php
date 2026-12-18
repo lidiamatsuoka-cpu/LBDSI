@@ -54,10 +54,13 @@ try {
         </span>
       </a>
 
-      <nav class="nav-principal" aria-label="Navegação principal">
+            <nav class="nav-principal" aria-label="Navegação principal">
         <a href="<?php echo e(url_base('/painel.php')); ?>" aria-current="page">Painel</a>
-        <a href="<?php echo e(url_base('/quem-somos.php')); ?>">Quem somos</a>
-        <a href="<?php echo e(url_base('/como-chegar.php')); ?>">Como chegar</a>
+        <a href="<?php echo e(url_base('/usuarios.php')); ?>">Usuários</a>
+        <a href="<?php echo e(url_base('/criancas.php')); ?>">Crianças</a>
+        <a href="<?php echo e(url_base('/atividades.php')); ?>">Atividades</a>
+        <a href="<?php echo e(url_base('/micro_passos.php')); ?>">Micro-passos</a>
+        <a href="<?php echo e(url_base('/registros_conclusao.php')); ?>">Registros</a>
       </nav>
 
       <div class="usuario-area">
@@ -119,6 +122,7 @@ try {
 
             <form action="<?php echo e(url_base('/acoes/crianca_salvar.php')); ?>" method="post">
               <?php echo campo_csrf(); ?>
+              <input type="hidden" name="redirect" value="painel">
               <div class="campo" style="margin-bottom: 10px;">
                 <label for="nome">Nome da criança <span class="obrigatorio">*</span></label>
                 <input id="nome" name="nome" type="text" maxlength="120" required aria-required="true" placeholder="Ex.: Lucas">
@@ -242,3 +246,7 @@ try {
   </footer>
 </body>
 </html>
+
+
+
+

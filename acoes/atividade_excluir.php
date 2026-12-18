@@ -15,17 +15,18 @@ exigir_csrf_post();
 $usuarioId = (int) (usuario_logado()['id'] ?? 0);
 $atividadeId = (int) ($_POST['id'] ?? 0);
 $criancaId = (int) ($_POST['crianca_id'] ?? 0);
+$redir = valor_post('redirect');
 
 if ($atividadeId <= 0) {
     definir_flash('erro', 'Atividade inválida.');
-    redirecionar(url_base('/painel.php'));
+    redirecionar(url_base($redir === 'crud' ? '/atividades.php' : '/painel.php'));
 }
 
 try {
     $atividade = buscar_atividade_do_usuario($atividadeId, $usuarioId);
     if (!$atividade) {
         definir_flash('erro', 'Atividade não encontrada.');
-        redirecionar(url_base('/painel.php'));
+        redirecionar(url_base($redir === 'crud' ? '/atividades.php' : '/painel.php'));
     }
 
     $criancaId = (int) $atividade['crianca_id'];
@@ -33,9 +34,9 @@ try {
     $stmt->execute([$atividadeId, $criancaId]);
 
     definir_flash('sucesso', 'Atividade excluída com sucesso.');
-    redirecionar(url_base('/painel.php?crianca_id=' . $criancaId));
+    redirecionar(url_base($redir === 'crud' ? '/atividades.php' : ('/painel.php?crianca_id=' . $criancaId)));
 } catch (Throwable $e) {
     error_log('Erro ao excluir atividade: ' . $e->getMessage());
     definir_flash('erro', 'Não foi possível excluir a atividade. Tente novamente.');
-    redirecionar(url_base('/painel.php' . ($criancaId > 0 ? '?crianca_id=' . $criancaId : '')));
+    redirecionar(url_base($redir === 'crud' ? '/atividade_ver.php?id=' . $atividadeId : ('/painel.php' . ($criancaId > 0 ? '?crianca_id=' . $criancaId : ''))));
 }
